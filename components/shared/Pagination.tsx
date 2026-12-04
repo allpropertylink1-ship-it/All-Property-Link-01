@@ -21,14 +21,38 @@ export function Pagination({ currentPage, totalPages, basePath = "", searchParam
     return qs ? `${basePath}?${qs}` : basePath;
   }
 
-  const pages: (number | "...")[] = [];
-  for (let i = 1; i <= totalPages; i++) {
-    if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
-      pages.push(i);
-    } else if (pages[pages.length - 1] !== "...") {
-      pages.push("...");
-    }
+  const CHUNK_SIZE = 10;
+  const chunkIndex = Math.ceil(currentPage / CHUNK_SIZE);
+  const chunkStart = (chunkIndex - 1) * CHUNK_SIZE + 1;
+  const chunkEnd = Math.min(chunkIndex * CHUNK_SIZE, totalPages);
+
+  const pages: (number | string)[] = [];
+
+  // Previous chunk range (e.g. "1 to 10") when not on the first chunk
+  if (chunkIndex > 1) {
+    const prevChunkEnd = (chunkIndex - 1) * CHUNK_SIZE;
+    pages.push(`${chunkStart - CHUNK_SIZE} to ${prevChunkEnd}`);
   }
+
+  // Every page in the current chunk individually
+  for (let i = chunkStart; i <= chunkEnd; i++) {
+    pages.push(i);
+  }
+
+  // Next chunk range (e.g. "21 to 30") when there are more pages ahead
+  const nextChunkStart = chunkEnd + 1;
+  if (nextChunkStart < totalPages) {
+    const nextChunkEnd = Math.min(nextChunkStart + CHUNK_SIZE - 1, totalPages);
+    pages.push(`${nextChunkStart} to ${nextChunkEnd}`);
+  }
+
+  // Last page, unless it's already shown in the current chunk
+  if (chunkEnd < totalPages) {
+    pages.push(totalPages);
+  }
+
+  const rangeClass =
+    "touch-target inline-flex h-10 w-10 items-center justify-center rounded-lg text-sm font-medium transition-colors border border-border bg-surface text-text-primary hover:bg-surface-secondary";
 
   const edgeClass =
     "touch-target inline-flex items-center justify-center rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text-primary transition-colors hover:bg-surface-secondary disabled:opacity-40";
@@ -57,20 +81,22 @@ export function Pagination({ currentPage, totalPages, basePath = "", searchParam
             Previous
           </Link>
         ))}
-      {pages.map((p, i) =>
-        p === "..." ? (
-          <span
-            key={`ellipsis-${i}`}
-            role="separator"
-            aria-label="More pages"
-            className="px-2 text-text-secondary"
+      {pages.map((p, i) => {
+        const isRange = typeof p === "string";
+        const pageNum = isRange ? parseInt(p.split(" to ")[0], 10) : p;
+        return isRange ? (
+          <Link
+            key={i}
+            href={href(pageNum)}
+            aria-current={pageNum === currentPage ? "page" : undefined}
+            className={rangeClass}
           >
-            …
-          </span>
+            {p}
+          </Link>
         ) : onChange ? (
           <button
             type="button"
-            key={p}
+            key={i}
             aria-current={p === currentPage ? "page" : undefined}
             onClick={() => onChange(p)}
             className={pageClass(p === currentPage)}
@@ -78,11 +104,16 @@ export function Pagination({ currentPage, totalPages, basePath = "", searchParam
             {p}
           </button>
         ) : (
-          <Link key={p} href={href(p)} aria-current={p === currentPage ? "page" : undefined} className={pageClass(p === currentPage)}>
+          <Link
+            key={i}
+            href={href(p)}
+            aria-current={p === currentPage ? "page" : undefined}
+            className={pageClass(p === currentPage)}
+          >
             {p}
           </Link>
-        ),
-      )}
+        );
+      })}
       {currentPage < totalPages &&
         (onChange ? (
           <button type="button" onClick={() => onChange(currentPage + 1)} className={edgeClass}>
