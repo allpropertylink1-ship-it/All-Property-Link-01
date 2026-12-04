@@ -44,12 +44,11 @@ const companyLinks = [
   { href: "/aplreps", label: "APL Reps" },
   { href: "/faq", label: "FAQ" },
   { href: "https://github.com/allpropertylink1-ship-it", label: "GitHub", external: true },
-];
-
-const legalLinks = [
   { href: "/privacy", label: "Privacy policy" },
   { href: "/terms", label: "Terms" },
 ];
+
+const legalLinks: { href: string; label: string; external?: boolean }[] = [];
 
 const cityAllowList = new Set(
   [
@@ -285,12 +284,11 @@ export function Footer({ variant = "full" }: { variant?: "full" | "legal" }) {
 
         <nav
           aria-label="Footer navigation"
-          className="mt-10 grid gap-8 border-t border-border pt-10 sm:grid-cols-2 lg:grid-cols-4 sm:gap-8"
+          className="mt-10 grid gap-8 border-t border-border pt-10 sm:grid-cols-3 lg:grid-cols-3 sm:gap-8"
         >
           <Column title="Browse" links={browseLinks} section="browse" />
-          <Column title="Partner with us" links={partnerLinks} section="partner" />
           <Column title="Company" links={companyLinks} section="company" />
-          <Column title="Legal" links={legalLinks} section="legal" />
+          <Column title="Partner with us" links={partnerLinks} section="partner" />
         </nav>
 
         <Suspense fallback={null}>

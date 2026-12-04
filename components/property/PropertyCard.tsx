@@ -115,7 +115,7 @@ export function PropertyCard({
   function landBadge() {
     if (!isLand) return null
     return (
-      <span className="rounded-md px-2 py-0.5 text-[10px] font-semibold text-white bg-teal-500">
+      <span className="rounded-md px-2 py-0.5 text-[10px] font-semibold text-white bg-primary-500">
         Land & Plots
       </span>
     )
@@ -124,7 +124,7 @@ export function PropertyCard({
   function multiUnitBadge() {
     if (!hasMultipleUnits) return null
     return (
-      <span className="rounded-md px-2 py-0.5 text-[10px] font-semibold text-white bg-purple-500">
+      <span className="rounded-md px-2 py-0.5 text-[10px] font-semibold text-white bg-primary-600">
         Multiple Units
       </span>
     )

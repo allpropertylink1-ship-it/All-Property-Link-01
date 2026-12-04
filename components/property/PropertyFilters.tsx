@@ -26,6 +26,7 @@ interface PropertyFiltersProps {
 }
 
 const PURPOSE_TABS = [
+  { value: "", label: "All" },
   { value: "FOR_SALE", label: "Buy" },
   { value: "FOR_RENT_LONG_TERM", label: "Rent / Let" },
   { value: "FOR_RENT_SHORT_TERM", label: "Airbnb" },
