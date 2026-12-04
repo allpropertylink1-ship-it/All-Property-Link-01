@@ -52,7 +52,7 @@ export function Pagination({ currentPage, totalPages, basePath = "", searchParam
   }
 
   const rangeClass =
-    "touch-target inline-flex h-10 w-10 items-center justify-center rounded-lg text-sm font-medium transition-colors border border-border bg-surface text-text-primary hover:bg-surface-secondary";
+    "touch-target inline-flex h-10 items-center justify-center rounded-lg text-sm font-medium transition-colors border border-border bg-surface text-text-primary hover:bg-surface-secondary whitespace-nowrap min-w-[64px] px-3 py-2";
 
   const edgeClass =
     "touch-target inline-flex items-center justify-center rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-text-primary transition-colors hover:bg-surface-secondary disabled:opacity-40";
