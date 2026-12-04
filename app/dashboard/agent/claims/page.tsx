@@ -79,6 +79,8 @@ export default function AgentClaimsPage() {
   const [referrals, setReferrals] = useState<Referral[]>([])
   const [selectedReferral, setSelectedReferral] = useState("")
   const [listings, setListings] = useState<Listing[]>([])
+  const [listingsLoading, setListingsLoading] = useState(false)
+  const [listingsError, setListingsError] = useState("")
   const [selectedListingIds, setSelectedListingIds] = useState<Set<string>>(new Set())
   const [claimType, setClaimType] = useState<(typeof CLAIM_TYPES)[number] | null>(null)
   const [formAmount, setFormAmount] = useState("")
@@ -115,11 +117,17 @@ export default function AgentClaimsPage() {
   useEffect(() => { fetchReferrals() }, [fetchReferrals])
 
   const fetchReferralDetails = useCallback(async (id: string) => {
-    const { data } = await api.get<{ referral: { properties: Listing[] } }>(`/api/referral-partner/referrals/${id}`)
+    setListingsLoading(true)
+    setListingsError("")
+    const { data, error } = await api.get<{ referral: { properties: Listing[] } }>(`/api/referral-partner/referrals/${id}`)
     if (data) {
       setListings(data.referral.properties)
       setSelectedListingIds(new Set())
+    } else {
+      setListingsError(error || "Failed to load listings. Please try again.")
+      setListings([])
     }
+    setListingsLoading(false)
   }, [])
 
   const typeForReferral = (r: Referral) => {
@@ -157,6 +165,8 @@ export default function AgentClaimsPage() {
     setShowForm(true)
     setSelectedReferral("")
     setListings([])
+    setListingsLoading(false)
+    setListingsError("")
     setSelectedListingIds(new Set())
     setClaimType(null)
     setFormAmount("")
@@ -385,8 +395,16 @@ export default function AgentClaimsPage() {
                   <label htmlFor="claim-listings" className="mb-1 block text-sm font-medium text-text-primary">Select listings to claim *</label>
                   <p className="mt-0.5 text-xs text-text-secondary">Choose one or more of this user's approved listings. One total amount covers all selected listings.</p>
                   <div id="claim-listings" className="mt-2 max-h-64 overflow-y-auto rounded-lg border border-border bg-surface p-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    {listings.length === 0 ? (
-                      <p className="col-span-full text-xs text-text-secondary text-center">Loading listings…</p>
+                    {listingsLoading ? (
+                      <p className="col-span-full text-xs text-text-secondary text-center flex items-center justify-center gap-2">
+                        <Loader2 size={12} className="animate-spin" /> Loading listings…
+                      </p>
+                    ) : listingsError ? (
+                      <p className="col-span-full text-xs text-error-600 text-center flex items-center justify-center gap-2">
+                        <AlertCircle size={12} /> {listingsError}
+                      </p>
+                    ) : listings.length === 0 ? (
+                      <p className="col-span-full text-xs text-text-secondary text-center">No listings available to claim.</p>
                     ) : listings.map((l) => (
                       <label key={l.id} className="flex items-center gap-2 rounded-lg border px-3 py-2 cursor-pointer hover:bg-surface-secondary transition-colors touch-target"
                         onClick={() => toggleListing(l.id)}
