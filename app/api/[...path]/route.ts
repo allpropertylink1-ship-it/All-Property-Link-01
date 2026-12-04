@@ -83,12 +83,21 @@ async function proxy(req: NextRequest, key: string) {
   // Forward important upstream headers
   const ct = upstream.headers.get("content-type")
   if (ct) res.headers.set("Content-Type", ct)
+  // Strip the Domain attribute from Set-Cookie headers so cookies are
+  // host-only (valid only on the frontend's exact domain). Browsers reject
+  // Domain=.allpropertylink.com cookies on vercel.app frontends as
+  // third-party, which kills the session on arrival. Host-only cookies are
+  // always accepted on the same domain. This works regardless of what the
+  // backend sets, so no backend redeploy is required for the cookie fix.
+  function stripCookieDomain(cookie: string): string {
+    return cookie.replace(/;\s*Domain=[^;]+/i, "").replace(/^Domain=[^;]+;\s*/i, "")
+  }
   const setCookie = upstream.headers.getSetCookie?.() || []
-  for (const sc of setCookie) res.headers.append("set-cookie", sc)
+  for (const sc of setCookie) res.headers.append("set-cookie", stripCookieDomain(sc))
   // Fallback for single set-cookie
   if (setCookie.length === 0) {
     const single = upstream.headers.get("set-cookie")
-    if (single) res.headers.set("set-cookie", single)
+    if (single) res.headers.set("set-cookie", stripCookieDomain(single))
   }
 
   if (method === "GET" && isPublicPath(key) && upstream.ok) {
