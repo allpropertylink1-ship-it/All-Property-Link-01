@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server"
+﻿import { NextResponse } from "next/server"
 import type { NextRequest } from "next/server"
 
 // --- SEO-safe 503 maintenance gate ---
@@ -63,7 +63,7 @@ export default async function middleware(request: NextRequest) {
   // NOTE: /uploads/* is intentionally NOT rewritten here. Image bytes are
   // served same-origin by the serverless route in app/uploads/[...path],
   // which fetches the cPanel origin. Edge rewrites to
-  // api.allpropertylink.co.ke fail with ROUTER_EXTERNAL_TARGET_CONNECTION_ERROR
+  // api.allpropertylink.com fail with ROUTER_EXTERNAL_TARGET_CONNECTION_ERROR
   // due to host-level IP filtering on Vercel edge -> origin (same Session 22
   // incident that moved /api/* to the serverless proxy), while
   // serverless -> origin succeeds. Never rewrite /uploads/* to the origin.
@@ -71,7 +71,7 @@ export default async function middleware(request: NextRequest) {
   // NOTE: /api/* is intentionally NOT rewritten here. All API traffic is
   // proxied via app/api/[...path]/route.ts (serverless) which forwards
   // cookies/method/body to the origin. Edge rewrites to
-  // api.allpropertylink.co.ke were timing out due to host-level IP filtering
+  // api.allpropertylink.com were timing out due to host-level IP filtering
   // on Vercel edge → origin, while serverless → origin succeeds (different
   // IP pool). See Session 22 incident.
 
@@ -79,7 +79,8 @@ export default async function middleware(request: NextRequest) {
   // keeps status checks / mutations / login reachable during maintenance).
   // Auth must stay reachable for *all* user types even when site is in maintenance,
   // otherwise "Failed to fetch" on login is mistaken for backend outage.
-  if (pathname.startsWith("/api/") || pathname.startsWith("/uploads/") || pathname.startsWith("/maintenance") || pathname.startsWith("/auth")) {
+  // Includes /aplreps/sign-in (agent login) — exempted alongside /auth.
+  if (pathname.startsWith("/api/") || pathname.startsWith("/uploads/") || pathname.startsWith("/maintenance") || pathname.startsWith("/auth") || pathname.startsWith("/aplreps/sign-in")) {
     return NextResponse.next({ request: { headers: requestHeaders } })
   }
 
@@ -100,8 +101,11 @@ export default async function middleware(request: NextRequest) {
     const access = request.cookies.get("access_token")?.value
     const refresh = request.cookies.get("refresh_token")?.value
     if (!access && !refresh) {
-      const loginUrl = new URL("/auth", request.url)
+      // APL Reps on /dashboard/agent go to the rep sign-in page (tab=agent),
+      // not the customer login page — agent credentials don't work on /auth/login.
+      const loginUrl = new URL(pathname.startsWith("/dashboard/agent") ? "/aplreps/sign-in" : "/auth", request.url)
       loginUrl.searchParams.set("return", pathname)
+      if (pathname.startsWith("/dashboard/agent")) loginUrl.searchParams.set("tab", "agent")
       return NextResponse.redirect(loginUrl)
     }
   }

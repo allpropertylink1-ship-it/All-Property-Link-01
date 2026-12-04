@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { createContext, useContext, useState, useEffect, useCallback, ReactNode } from "react"
 import { useRouter } from "next/navigation"
@@ -130,7 +130,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (!res) return undefined
       if (res.ok) {
         const data = await res.json()
-        // Admin cookies (Domain=.allpropertylink.co.ke) are visible to the
+        // Admin cookies (Domain=.allpropertylink.com) are visible to the
         // main site too. An admin session must NOT render the main site as
         // "signed in" — that phantom session is what looked like a random
         // login on unknown devices. Admins sign in via the admin panel only.
@@ -254,11 +254,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const agentLogin = useCallback(async (agentCode: string, password: string, rememberMe = true) => {
     const { data, error, code, field } = await api.post<{ user: User; requiresPasswordChange?: boolean }>("/api/auth/agent-login", { agentCode, password, rememberMe })
     if (data?.user) {
-      setUser({ ...data.user, authMethod: "agent" })
+      // Confirm the session cookies actually stuck before navigating. Same
+      // rule as login() — Incident 2026-09-17: browsers that block
+      // third-party cookies reject Set-Cookie and the session is dead on
+      // arrival. A definitive DENIED here means stop with an actionable
+      // message instead of navigating into a phantom logout.
+      const probe = await fetchUser()
+      if (probe === null) {
+        return { error: COOKIES_BLOCKED_ERROR, code: "COOKIES_BLOCKED" }
+      }
+      setUser({ ...(probe ?? data.user), authMethod: "agent" })
       return { requiresPasswordChange: data.requiresPasswordChange }
     }
     return { error: error || "Login failed", code, field }
-  }, [])
+  }, [fetchUser])
 
   const agentForgotPassword = useCallback(async (identifier: string) => {
     const identifierKey = identifier.includes("@") ? "email" : "agentCode"

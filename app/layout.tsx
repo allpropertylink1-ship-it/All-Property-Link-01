@@ -1,4 +1,4 @@
-import type { Metadata, Viewport } from "next";
+﻿import type { Metadata, Viewport } from "next";
 import { Noto_Sans, Noto_Sans_Display } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { BottomNav } from "@/components/layout/BottomNav";
@@ -62,7 +62,7 @@ export default async function RootLayout({
 }>) {
   const status = await getSiteStatus();
   const pathname = headers().get("x-pathname") || ""
-  const isAuthRoute = pathname.startsWith("/auth")
+  const isAuthRoute = pathname.startsWith("/auth") || pathname.startsWith("/aplreps/sign-in")
   const inMaintenance = status?.maintenanceMode === true && status?.preview !== true && !isAuthRoute;
   const isAppSurface = isAuthRoute || pathname.startsWith("/dashboard") || pathname.startsWith("/admin");
   const isChromeless =
@@ -75,7 +75,7 @@ export default async function RootLayout({
     <html lang="en">
       <head>
         <link rel="manifest" href="/manifest.json" />
-        <link rel="preconnect" href="https://api.allpropertylink.co.ke" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://api.allpropertylink.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://images.unsplash.com" />
         <meta name="theme-color" content="#1E3A40" />
         <meta name="mobile-web-app-capable" content="yes" />
