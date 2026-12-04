@@ -83,7 +83,7 @@ export default async function RootLayout({
         <meta name="apple-mobile-web-app-title" content="All Property Link" />
         <link rel="apple-touch-icon" href="/icons/icon-180x180.png" />
       </head>
-      <body className={`${display.variable} ${text.variable} flex min-h-[100dvh] flex-col antialiased`}>
+      <body id="top" className={`${display.variable} ${text.variable} flex min-h-[100dvh] flex-col antialiased`}>
         <OfflineBadge />
         <PWARegister />
         <AnalyticsProvider />

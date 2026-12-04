@@ -21,12 +21,21 @@ const INSTAGRAM_URL = "https://www.instagram.com/allproperty.link/";
 
 const browseLinks = [
   { href: "/properties", label: "Properties" },
-  { href: "/airbnbs", label: "Airbnbs" },
-  { href: "/land", label: "Plots & Land" },
+  { href: "/airbnbs", label: "Short-term stays" },
+  { href: "/land", label: "Plots & land" },
   { href: "/archive", label: "Archive / Sold" },
-  { href: "/services?type=FUNDI", label: "Fundis" },
+  { href: "/services?type=FUNDI", label: "Fundis & builders" },
   { href: "/services?type=SERVICE_PROVIDER", label: "Services" },
   { href: "/favorites", label: "Saved listings" },
+];
+
+const companyLinks = [
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+  { href: "/aplreps", label: "APL Representatives" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/privacy", label: "Privacy policy" },
+  { href: "/terms", label: "Terms" },
 ];
 
 const partnerLinks = [
@@ -36,16 +45,6 @@ const partnerLinks = [
     href: "/auth/register?role=SERVICE_PROVIDER",
     label: "Offer a service (fundi, cleaning, security)",
   },
-];
-
-const companyLinks = [
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-  { href: "/aplreps", label: "APL Reps" },
-  { href: "/faq", label: "FAQ" },
-  { href: "https://github.com/allpropertylink1-ship-it", label: "GitHub", external: true },
-  { href: "/privacy", label: "Privacy policy" },
-  { href: "/terms", label: "Terms" },
 ];
 
 const legalLinks: { href: string; label: string; external?: boolean }[] = [];
@@ -133,35 +132,37 @@ function SocialLink({
 
 function TrustBlock() {
   return (
-    <div className="space-y-3 text-base text-text-secondary" data-footer-section="trust">
-      <address className="flex items-start gap-2.5 not-italic">
-        <MapPin size={16} className="mt-1 shrink-0 text-primary-400" />
-        <span>Embassy House, 4th Floor, Harambee Avenue, Nairobi, Kenya</span>
+    <div className="space-y-4 text-base text-text-secondary" data-footer-section="trust">
+      <address className="flex items-start gap-3 not-italic">
+        <MapPin size={18} className="mt-0.5 shrink-0 text-primary-400" />
+        <span className="leading-relaxed">
+          Embassy House, 4th Floor, Harambee Avenue, Nairobi, Kenya
+        </span>
       </address>
       <a
         href={PHONE_HREF}
-        className="flex items-start gap-2.5 transition-colors hover:text-primary"
+        className="flex items-start gap-3 transition-colors hover:text-primary"
       >
-        <Phone size={16} className="mt-1 shrink-0 text-primary-400" />
-        <span>{PHONE_DISPLAY}</span>
+        <Phone size={18} className="mt-0.5 shrink-0 text-primary-400" />
+        <span className="leading-relaxed">{PHONE_DISPLAY}</span>
       </a>
       <a
         href={`mailto:${EMAIL}`}
-        className="flex items-start gap-2.5 transition-colors hover:text-primary"
+        className="flex items-start gap-3 transition-colors hover:text-primary"
       >
-        <Mail size={16} className="mt-1 shrink-0 text-primary-400" />
-        <span>{EMAIL}</span>
+        <Mail size={18} className="mt-0.5 shrink-0 text-primary-400" />
+        <span className="leading-relaxed">{EMAIL}</span>
       </a>
-      <p className="flex items-start gap-2.5">
-        <Clock size={16} className="mt-1 shrink-0 text-primary-400" />
-        <span>Mon&ndash;Sat, 8am&ndash;6pm EAT</span>
+      <p className="flex items-start gap-3">
+        <Clock size={18} className="mt-0.5 shrink-0 text-primary-400" />
+        <span className="leading-relaxed">Mon–Sat, 8am–6pm East Africa Time</span>
       </p>
       <Link
         href="/contact"
         className="inline-flex items-center gap-2 font-semibold text-primary transition-colors hover:text-primary-600"
       >
-        <MessageCircle size={16} className="shrink-0 text-accent-600" />
-        Message us
+        <MessageCircle size={18} className="shrink-0 text-accent-600" />
+        Contact us
       </Link>
     </div>
   );
@@ -178,8 +179,23 @@ async function CitiesBand() {
 
   if (allowed.length === 0) return null;
 
-  const counted = allowed.slice(0, 8);
-  const also = allowed.slice(8, 22);
+  // Deduplicate by city name, keeping the highest count — prevents the
+  // Mombasa (142) / Mombasa (22) duplicate-stat slop.
+  const deduped = Array.from(
+    allowed.reduce((map, c) => {
+      const key = c.city.toLowerCase();
+      const existing = map.get(key);
+      if (!existing || c._count.city > existing._count.city) {
+        map.set(key, c);
+      }
+      return map;
+    }, new Map<string, (typeof allowed)[number]>()).values(),
+  ).sort(
+    (a, b) => b._count.city - a._count.city || a.city.localeCompare(b.city),
+  );
+
+  const counted = deduped.slice(0, 8);
+  const also = deduped.slice(8, 22);
 
   return (
     <nav
@@ -259,6 +275,8 @@ export function Footer({ variant = "full" }: { variant?: "full" | "legal" }) {
   return (
     <footer className="border-t border-border bg-surface">
       <div className="mx-auto max-w-content px-4 pt-10 pb-[calc(5rem+env(safe-area-inset-bottom))] sm:pt-12 md:pt-16 md:pb-16">
+
+        {/* Brand + trust: full width, not a template column */}
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
           <div data-footer-section="brand">
             <Link
@@ -282,13 +300,24 @@ export function Footer({ variant = "full" }: { variant?: "full" | "legal" }) {
           <TrustBlock />
         </div>
 
+        {/* Navigation: two columns sized by content, not template buckets */}
         <nav
           aria-label="Footer navigation"
-          className="mt-10 grid gap-8 border-t border-border pt-10 sm:grid-cols-3 lg:grid-cols-3 sm:gap-8"
+          className="mt-10 grid gap-8 border-t border-border pt-10 sm:grid-cols-2 lg:grid-cols-2 sm:gap-8"
         >
           <Column title="Browse" links={browseLinks} section="browse" />
-          <Column title="Company" links={companyLinks} section="company" />
-          <Column title="Partner with us" links={partnerLinks} section="partner" />
+          <div>
+            <Column
+              title="Company"
+              links={companyLinks}
+              section="company"
+            />
+            <Column
+              title="Partner with us"
+              links={partnerLinks}
+              section="partner"
+            />
+          </div>
         </nav>
 
         <Suspense fallback={null}>
