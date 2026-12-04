@@ -128,7 +128,7 @@ export function PropertiesPageClient({ searchParams, basePath = "/properties", s
   const pushSort = (next: CatalogSortKey) => {
     const params = new URLSearchParams()
     for (const [k, v] of Object.entries(searchParams)) {
-      if (v !== undefined && k !== "page") params.set(k, v)
+      if (v !== undefined && k !== "page" && k !== "sort") params.set(k, v)
     }
     params.set("sort", next)
     const qs = params.toString()
