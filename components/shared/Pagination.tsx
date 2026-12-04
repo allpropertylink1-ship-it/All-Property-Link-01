@@ -94,7 +94,7 @@ export function Pagination({ currentPage, totalPages, basePath = "", searchParam
         type="number"
         min={1}
         max={totalPages}
-        defaultValue={currentPage}
+        placeholder={String(currentPage)}
         className="touch-target inline-flex items-center justify-center rounded-lg border border-border bg-surface px-3 py-2 text-sm font-medium text-text-primary transition-colors focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
         onKeyDown={(e) => {
           if (e.key === "Enter") {
