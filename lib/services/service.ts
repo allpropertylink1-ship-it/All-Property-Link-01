@@ -1,8 +1,8 @@
-import { cache } from "react"
+﻿import { cache } from "react"
 
 const API_BASE =
   process.env.NEXT_PUBLIC_API_URL ||
-  "https://api.allpropertylink.co.ke";
+  "https://api.allpropertylink.com";
 
 export interface ServiceFilters {
   category?: string;
@@ -11,6 +11,10 @@ export interface ServiceFilters {
   page?: string;
   limit?: string;
   type?: string;
+  /** When true, tells the backend to apply homepage rotation logic. */
+  homepage?: boolean;
+  /** Homepage section: PROVIDER | FUNDI */
+  homepageSection?: "PROVIDER" | "FUNDI";
 }
 
 export interface ServiceCategory {
@@ -121,6 +125,8 @@ export const getServiceListings = cache(async (filters: ServiceFilters = {}): Pr
   if (filters.page) params.set("page", filters.page);
   if (filters.limit) params.set("limit", filters.limit);
   if (filters.type) params.set("type", filters.type);
+  if (filters.homepage) params.set("homepage", "1");
+  if (filters.homepageSection) params.set("section", filters.homepageSection);
 
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 15000);

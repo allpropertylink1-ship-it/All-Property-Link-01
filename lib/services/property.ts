@@ -1,6 +1,6 @@
-import { cache } from "react";
+﻿import { cache } from "react";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "https://api.allpropertylink.co.ke";
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "https://api.allpropertylink.com";
 
 export interface PropertyFilters {
   city?: string;
@@ -20,6 +20,10 @@ export interface PropertyFilters {
   featured?: boolean;
   /** Featured listings first, then the normal ordering (browse/search ranking). */
   featuredFirst?: boolean;
+  /** When true, tells the backend to apply homepage rotation logic. */
+  homepage?: boolean;
+  /** Homepage section: FEATURED | PROPERTIES | AIRBNB | LAND */
+  homepageSection?: "FEATURED" | "PROPERTIES" | "AIRBNB" | "LAND";
 }
 
 export interface PropertyUnit {
@@ -113,6 +117,8 @@ export const getProperties = cache(async (filters: PropertyFilters = {}): Promis
   if (filters.hasMultipleUnits !== undefined) params.set("hasMultipleUnits", filters.hasMultipleUnits ? "1" : "0");
   if (filters.featured) params.set("featured", "1");
   if (filters.featuredFirst) params.set("featuredFirst", "1");
+  if (filters.homepage) params.set("homepage", "1");
+  if (filters.homepageSection) params.set("section", filters.homepageSection);
   params.set("limit", String(filters.pageSize || 20));
 
   const data = await fetchApi<{ properties: PropertyCard[]; total: number; page: number; pageSize: number; totalPages: number; cities?: { city: string; count: number }[] }>(`/api/properties?${params}`);

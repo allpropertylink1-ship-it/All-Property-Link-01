@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+﻿import type { Metadata } from "next"
 import { HomePageClient } from "./HomePageClient"
 import { getProperties } from "@/lib/services/property"
 import { getServiceListings, type ServiceListingCard } from "@/lib/services/service"
@@ -44,12 +44,12 @@ function toProfileRows(services: ServiceListingCard[]): ProfileRow[] {
 
 export default async function HomePage() {
   const [latest, airbnbs, land, featured, fundis, providers] = await Promise.all([
-    getProperties({ pageSize: 24 }),
-    getProperties({ purpose: "FOR_RENT_SHORT_TERM", pageSize: 8 }),
-    getProperties({ propertyType: "LAND", pageSize: 8 }),
-    getProperties({ featured: true, pageSize: 6 }),
-    getServiceListings({ type: "FUNDI", limit: "6" }),
-    getServiceListings({ type: "SERVICE_PROVIDER", limit: "6" }),
+    getProperties({ pageSize: 24, homepage: true, homepageSection: "PROPERTIES" }),
+    getProperties({ purpose: "FOR_RENT_SHORT_TERM", pageSize: 8, homepage: true, homepageSection: "AIRBNB" }),
+    getProperties({ propertyType: "LAND", pageSize: 8, homepage: true, homepageSection: "LAND" }),
+    getProperties({ pageSize: 6, homepage: true, homepageSection: "FEATURED" }),
+    getServiceListings({ type: "FUNDI", limit: "6", homepage: true, homepageSection: "FUNDI" }),
+    getServiceListings({ type: "SERVICE_PROVIDER", limit: "6", homepage: true, homepageSection: "PROVIDER" }),
   ])
 
   const fundiRows = toProfileRows(fundis.services);
@@ -97,7 +97,7 @@ export default async function HomePage() {
           },
         ]}
         pageTitle="All Property Link FAQ"
-        pageUrl="https://www.allpropertylink.co.ke"
+        pageUrl="https://www.allpropertylink.com"
       />
     </>
   )
