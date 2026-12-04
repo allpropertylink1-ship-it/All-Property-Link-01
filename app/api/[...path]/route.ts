@@ -1,6 +1,6 @@
-import { NextRequest, NextResponse } from "next/server"
+﻿import { NextRequest, NextResponse } from "next/server"
 
-const API_BACKEND = process.env.API_BACKEND_URL || "https://api.allpropertylink.co.ke"
+const API_BACKEND = process.env.API_BACKEND_URL || "https://api.allpropertylink.com"
 
 // Public read-only prefixes safe for edge caching.
 const PUBLIC_PREFIXES = ["api/properties", "api/services", "api/reviews", "api/health"]
@@ -23,6 +23,12 @@ async function proxy(req: NextRequest, key: string) {
   if (csrf) headers["x-csrf-token"] = csrf
   const auth = req.headers.get("authorization")
   if (auth) headers["authorization"] = auth
+  // Forward origin/referer so the backend can resolve the correct cookie
+  // domain (e.g. .allpropertylink.com on custom domain, host-only on vercel.app).
+  const origin = req.headers.get("origin")
+  if (origin) headers["origin"] = origin
+  const referer = req.headers.get("referer")
+  if (referer) headers["referer"] = referer
 
   const method = req.method
   let body: BodyInit | undefined
