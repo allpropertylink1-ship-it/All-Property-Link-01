@@ -35,11 +35,11 @@ export function ProviderCTASection({
           <div className="max-w-xl">
             <h2
               id="home-provider-cta-heading"
-              className="font-display text-3xl font-semibold tracking-tight text-primary sm:text-4xl"
+              className="font-heading text-2xl font-semibold tracking-tight text-primary sm:text-3xl"
             >
               Turn your service or skill into income.
             </h2>
-            <p className="mt-4 max-w-xl text-muted font-heading text-sm leading-relaxed sm:text-base">
+            <p className="mt-4 max-w-xl text-text-secondary font-heading text-sm leading-relaxed sm:text-base">
               {fundiCount > 0 || providerCount > 0 ? (
                 <>
                   Join{" "}
@@ -64,13 +64,14 @@ export function ProviderCTASection({
             </Link>
           </div>
           <div className="relative">
-            <div className="relative overflow-hidden rounded-xl bg-primary-900 border border-primary-700 shadow-lg">
+            {/* Stat strip — same dark primary surface as the CTA section below. */}
+            <div className="relative overflow-hidden rounded-xl bg-primary border border-primary-700 shadow-lg">
               {/* Single deliberate accent glow — R-13 dose cap: one element only. */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -right-10 -bottom-10 h-64 w-64 rounded-full bg-accent-500/10 blur-[40px]"
               />
-              <div className="relative z-10 flex divide-x divide-primary-700 px-4 py-6 sm:px-6 sm:py-8">
+              <div className="relative z-10 flex divide-x divide-primary-600 px-4 py-6 sm:px-6 sm:py-8">
                 {stats.map((s) => {
                   const flex = s.weight === "lg" ? "flex-2" : "flex-1"
                   const size = s.weight === "lg" ? "text-4xl" : "text-3xl"
@@ -81,10 +82,10 @@ export function ProviderCTASection({
                       aria-label={`${s.label}: ${s.value}`}
                       className={`flex flex-col items-center ${flex} px-3 sm:px-4`}
                     >
-                      <div className={`font-display font-bold text-primary-100 ${size} leading-none`}>
+                      <div className={`font-display font-bold text-white ${size} leading-none`}>
                         <OdometerNumber value={s.value} duration={1200} stagger={60} />
                       </div>
-                      <div className="mt-2 text-[0.625rem] font-semibold uppercase tracking-wider text-primary-200 sm:text-sm">
+                      <div className="mt-2 text-[0.625rem] font-semibold uppercase tracking-wider text-primary-100 sm:text-sm">
                         {s.label}
                       </div>
                     </div>
