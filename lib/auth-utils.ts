@@ -20,7 +20,7 @@
   ageConfirmed?: boolean
 }
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://api.allpropertylink.com"
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://api.allpropertylink.co.ke"
 
 import { cache } from "react";
 

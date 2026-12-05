@@ -1,7 +1,7 @@
 ﻿import { cache } from "react";
 import { isHiddenRep } from "@/lib/reps";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "https://api.allpropertylink.com";
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "https://api.allpropertylink.co.ke";
 
 export interface AgentSummary {
   id: string;

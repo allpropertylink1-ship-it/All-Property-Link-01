@@ -1,6 +1,6 @@
 ﻿import { NextRequest, NextResponse } from "next/server"
 
-const API_BACKEND = process.env.API_BACKEND_URL || "https://api.allpropertylink.com"
+const API_BACKEND = process.env.API_BACKEND_URL || "https://api.allpropertylink.co.ke"
 
 // Buckets served by the backend static mount (see backend uploadsRoutes).
 // Anything else 404s here so this route can never be abused as an open proxy.

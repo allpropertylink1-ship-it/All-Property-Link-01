@@ -7,7 +7,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const API_BACKEND =
-  process.env.API_BACKEND_URL || "https://api.allpropertylink.com";
+  process.env.API_BACKEND_URL || "https://api.allpropertylink.co.ke";
 
 // --color-bg from app/globals.css (inline so the 503 shell never flashes white)
 const BEIGE_BG = "#FAFAFA";

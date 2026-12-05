@@ -87,7 +87,7 @@ export async function downscaleImage(
 
 const API_BACKEND =
   (typeof process !== "undefined" && (process.env.NEXT_PUBLIC_API_URL as string | undefined)) ||
-  "https://api.allpropertylink.com";
+  "https://api.allpropertylink.co.ke";
 
 /**
  * Downscale then upload to local storage.

@@ -117,7 +117,7 @@ async function servicePages(base: string): Promise<MetadataRoute.Sitemap> {
 
 async function agentPages(base: string): Promise<MetadataRoute.Sitemap> {
   try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "https://api.allpropertylink.com"}/api/apl-agents`, {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "https://api.allpropertylink.co.ke"}/api/apl-agents`, {
       next: { revalidate: 3600 },
     });
     if (!res.ok) return [];
@@ -148,7 +148,7 @@ function profileUrl(id: string, firstName: string, lastName: string, base: strin
 
 async function profilePages(base: string): Promise<MetadataRoute.Sitemap> {
   try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "https://api.allpropertylink.com"}/api/profiles`, {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "https://api.allpropertylink.co.ke"}/api/profiles`, {
       next: { revalidate: 3600 },
     });
     if (!res.ok) return [];

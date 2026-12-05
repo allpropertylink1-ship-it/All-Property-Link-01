@@ -27,7 +27,7 @@ const nextConfig = {
       },
       {
         protocol: "https",
-        hostname: "api.allpropertylink.com",
+        hostname: "api.allpropertylink.co.ke",
       },
       {
         protocol: "https",

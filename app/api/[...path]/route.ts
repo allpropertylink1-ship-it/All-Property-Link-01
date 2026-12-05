@@ -1,6 +1,6 @@
 ﻿import { NextRequest, NextResponse } from "next/server"
 
-const API_BACKEND = process.env.API_BACKEND_URL || "https://api.allpropertylink.com"
+const API_BACKEND = process.env.API_BACKEND_URL || "https://api.allpropertylink.co.ke"
 
 // Public read-only prefixes safe for edge caching.
 const PUBLIC_PREFIXES = ["api/properties", "api/services", "api/reviews", "api/health"]

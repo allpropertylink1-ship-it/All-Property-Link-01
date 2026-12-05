@@ -63,7 +63,7 @@ export default async function middleware(request: NextRequest) {
   // NOTE: /uploads/* is intentionally NOT rewritten here. Image bytes are
   // served same-origin by the serverless route in app/uploads/[...path],
   // which fetches the cPanel origin. Edge rewrites to
-  // api.allpropertylink.com fail with ROUTER_EXTERNAL_TARGET_CONNECTION_ERROR
+  // api.allpropertylink.co.ke fail with ROUTER_EXTERNAL_TARGET_CONNECTION_ERROR
   // due to host-level IP filtering on Vercel edge -> origin (same Session 22
   // incident that moved /api/* to the serverless proxy), while
   // serverless -> origin succeeds. Never rewrite /uploads/* to the origin.
@@ -71,7 +71,7 @@ export default async function middleware(request: NextRequest) {
   // NOTE: /api/* is intentionally NOT rewritten here. All API traffic is
   // proxied via app/api/[...path]/route.ts (serverless) which forwards
   // cookies/method/body to the origin. Edge rewrites to
-  // api.allpropertylink.com were timing out due to host-level IP filtering
+  // api.allpropertylink.co.ke were timing out due to host-level IP filtering
   // on Vercel edge → origin, while serverless → origin succeeds (different
   // IP pool). See Session 22 incident.
 

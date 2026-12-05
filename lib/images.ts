@@ -6,7 +6,7 @@
   if (url.startsWith("/uploads/")) {
     return url
   }
-  if (url.includes("/uploads/") && url.includes("api.allpropertylink.com")) {
+  if (url.includes("/uploads/") && url.includes("api.allpropertylink.co.ke")) {
     return url
   }
   if (url.includes("images.pexels.com/")) {

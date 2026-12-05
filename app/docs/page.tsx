@@ -37,7 +37,7 @@ export default function DocsPage() {
             <code className="text-primary-600 bg-surface-secondary px-2 py-1 rounded">{apiBaseUrl}</code>
           </p>
           <p className="text-text-secondary text-sm">
-            All API requests are proxied through {siteUrl()} and forwarded to the backend at https://api.allpropertylink.com.
+            All API requests are proxied through {siteUrl()} and forwarded to the backend at https://api.allpropertylink.co.ke.
           </p>
         </div>
 

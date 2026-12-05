@@ -2,7 +2,7 @@
 
 const API_BASE =
   process.env.NEXT_PUBLIC_API_URL ||
-  "https://api.allpropertylink.com"
+  "https://api.allpropertylink.co.ke"
 
 export interface ReviewAuthor {
   firstName: string
