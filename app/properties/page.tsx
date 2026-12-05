@@ -90,25 +90,27 @@ export default function PropertiesPage({ searchParams }: Props) {
 
   return (
     <>
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:py-14">
-        <div className="mb-8">
-          <h1 className="font-display text-3xl font-bold tracking-h1 text-text-primary sm:text-4xl">
+      <section className="mx-auto w-full max-w-content px-4 pt-4 sm:pt-6">
+        <div className="grid gap-2 lg:grid-cols-12 lg:items-start lg:gap-6">
+          <h1 className="font-display text-3xl font-bold tracking-h1 text-text-primary sm:text-4xl lg:col-span-7">
             {content?.title || "Properties for Sale & Rent in Kenya"}
           </h1>
-          <p className="mt-4 text-lg text-text-secondary leading-relaxed max-w-2xl">
+          <p className="max-w-md text-base text-text-secondary leading-relaxed lg:col-span-5 lg:justify-self-end">
             {content?.intro || "Browse houses, apartments, land and commercial properties for sale or rent across Kenya."}
           </p>
         </div>
-        <div className="space-y-6">
-          {content?.sections.map((section, i) => (
-            <div key={i} className="rounded-lg border border-border bg-surface p-6">
-              <h2 className="font-heading text-xl font-semibold text-text-primary mb-3">
-                {section.heading}
-              </h2>
-              <p className="text-text-secondary leading-relaxed">{section.content}</p>
-            </div>
-          ))}
-        </div>
+        {content?.sections && (
+          <div className="mt-4 grid gap-3 md:grid-cols-3">
+            {content.sections.map((section, i) => (
+              <div key={i} className="rounded-lg border border-border bg-surface p-4">
+                <h2 className="font-heading text-xl font-semibold text-text-primary mb-3">
+                  {section.heading}
+                </h2>
+                <p className="text-text-secondary leading-relaxed">{section.content}</p>
+              </div>
+            ))}
+          </div>
+        )}
       </section>
       <PropertiesPageClient searchParams={searchParams} />
     </>

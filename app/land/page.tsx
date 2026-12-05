@@ -21,24 +21,26 @@ export default function LandPage() {
           limit: "20",
         }}
       />
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:py-14">
-        <div className="mb-8">
-          <h1 className="font-display text-3xl font-bold tracking-h1 text-text-primary sm:text-4xl">
+      <section className="mx-auto w-full max-w-content px-4 py-6 sm:py-8">
+        <div className="grid gap-2 lg:grid-cols-12 lg:items-start lg:gap-6">
+          <h1 className="font-display text-3xl font-bold tracking-h1 text-text-primary sm:text-4xl lg:col-span-7">
             Land & Plots for Sale in Kenya
           </h1>
-          <p className="mt-4 text-lg text-text-secondary leading-relaxed max-w-2xl">
-            Browse titled land and plots across Kenya — residential, agricultural, commercial, and gated-community plots with verified ownership.
-          </p>
-          <p className="mt-3 text-text-secondary">
-            Need help before buying? Read our{" "}
-            <Link
-              href="/land/guide"
-              className="text-teal-600 hover:underline font-medium"
-            >
-              buying land in Kenya guide & due diligence checklist
-            </Link>
-            .
-          </p>
+          <div className="max-w-md text-base text-text-secondary lg:col-span-5 lg:justify-self-end">
+            <p className="leading-relaxed">
+              Browse titled land and plots across Kenya — residential, agricultural, commercial, and gated-community plots with verified ownership.
+            </p>
+            <p className="mt-3 leading-relaxed">
+              Need help before buying? Read our{" "}
+              <Link
+                href="/land/guide"
+                className="text-teal-600 hover:underline font-medium"
+              >
+                buying land in Kenya guide & due diligence checklist
+              </Link>
+              .
+            </p>
+          </div>
         </div>
       </section>
       <FAQSchema
