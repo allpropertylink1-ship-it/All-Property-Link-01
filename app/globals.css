@@ -228,3 +228,70 @@
   border: 1px solid rgba(255, 255, 255, 0.16);
   backdrop-filter: blur(6px);
 }
+
+/* --- Odometer counters (platform totals) --------------------------------- */
+.odometer {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.odometer__track {
+  display: inline-flex;
+  align-items: center;
+  transition: opacity 220ms ease-out;
+  user-select: none;
+}
+
+.odometer[data-odometer="armed"] .odometer__track {
+  opacity: 0;
+}
+
+.odometer__digit {
+  display: inline-block;
+  width: 1ch;
+  height: 1em;
+  overflow: hidden;
+}
+
+.odometer__strip {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(calc(var(--o-digit, 0) * -1em));
+  transition: transform var(--o-duration, 1400ms)
+    cubic-bezier(0.16, 1, 0.3, 1) var(--o-delay, 0ms);
+}
+
+.odometer__cell {
+  display: flex;
+  flex: 0 0 1em;
+  align-items: center;
+  justify-content: center;
+  height: 1em;
+}
+
+.odometer__sep {
+  display: inline-block;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .odometer__track,
+  .odometer__strip {
+    transition: none;
+  }
+  .odometer[data-odometer="armed"] .odometer__track {
+    opacity: 1;
+  }
+}
+
+@media print {
+  .odometer[data-odometer="armed"] .odometer__track {
+    opacity: 1;
+  }
+  .odometer__strip {
+    transition: none;
+  }
+}

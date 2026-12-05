@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { useAuth } from "@/lib/auth-context"
 import { CheckCircle, ArrowRight } from "@/components/ui/icons"
+import { OdometerNumber } from "@/components/ui/odometer-number"
 
 const CHECKLIST = [
   "Free profile — list your first property or service at no cost",
@@ -87,17 +88,23 @@ export function ProviderCTASection({
             </Link>
           </div>
           {stats.length > 0 && (
-            <div className="grid grid-cols-3 gap-3 sm:gap-4" role="list" aria-label="Platform totals">
+            <div
+              className="flex divide-x divide-border overflow-hidden rounded-lg border border-border bg-surface-secondary"
+              role="list"
+              aria-label="Platform totals"
+            >
               {stats.map((s) => (
                 <div
                   key={s.label}
                   role="listitem"
-                  className="rounded-md bg-surface-secondary px-2 py-5 text-center sm:py-6"
+                  className="flex-1 px-2 py-5 text-center sm:py-6"
                 >
                   <div className="font-heading text-2xl font-bold text-primary sm:text-3xl">
-                    {formatCount(s.value)}
+                    <OdometerNumber value={s.value} />
                   </div>
-                  <div className="mt-1 text-xs text-text-secondary">{s.label}</div>
+                  <div className="mt-1.5 text-[0.625rem] font-semibold uppercase leading-tight tracking-[0.1em] text-text-secondary sm:text-[0.6875rem]">
+                    {s.label}
+                  </div>
                 </div>
               ))}
             </div>
