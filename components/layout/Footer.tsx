@@ -7,7 +7,6 @@ import {
   Clock,
   Mail,
   MapPin,
-  MessageCircle,
   Phone,
 } from "@/components/ui/icons";
 import { getCities } from "@/lib/services/property";
@@ -78,10 +77,10 @@ function Column({
 }) {
   return (
     <div data-footer-section={section}>
-      <h2 className="mb-4 font-heading text-base font-semibold text-text-primary">
+      <h2 className="mb-3 font-heading text-base font-semibold text-text-primary">
         {title}
       </h2>
-      <ul className="space-y-3 text-base text-text-secondary">
+      <ul className="space-y-1 text-base text-text-secondary">
         {links.map((link) => (
           <li key={link.href + link.label}>
             {link.external ? (
@@ -89,14 +88,14 @@ function Column({
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="touch-target inline-block py-1.5 transition-colors hover:text-primary"
+                className="inline-block py-1 transition-colors hover:text-primary max-lg:min-h-touch max-lg:py-2"
               >
                 {link.label}
               </a>
             ) : (
               <Link
                 href={link.href}
-                className="touch-target inline-block py-1.5 transition-colors hover:text-primary"
+                className="inline-block py-1 transition-colors hover:text-primary max-lg:min-h-touch max-lg:py-2"
               >
                 {link.label}
               </Link>
@@ -122,7 +121,7 @@ function SocialLink({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="touch-target inline-flex items-center gap-2 text-base text-text-secondary transition-colors hover:text-primary"
+      className="inline-flex items-center gap-2 py-1 text-base text-text-secondary transition-colors hover:text-primary max-lg:min-h-touch max-lg:py-2"
     >
       {children}
       <span>{label}</span>
@@ -130,40 +129,33 @@ function SocialLink({
   );
 }
 
-function TrustBlock() {
+function ContactBlock() {
   return (
-    <div className="space-y-4 text-base text-text-secondary" data-footer-section="trust">
-      <address className="flex items-start gap-3 not-italic">
-        <MapPin size={18} className="mt-0.5 shrink-0 text-primary-400" />
+    <div className="mt-5 space-y-2 text-base text-text-secondary" data-footer-section="trust">
+      <address className="flex items-start gap-2.5 not-italic">
+        <MapPin size={16} aria-hidden className="mt-1 shrink-0 text-primary-400" />
         <span className="leading-relaxed">
           Embassy House, 4th Floor, Harambee Avenue, Nairobi, Kenya
         </span>
       </address>
       <a
         href={PHONE_HREF}
-        className="flex items-start gap-3 transition-colors hover:text-primary"
+        className="flex min-h-[2.25rem] items-center gap-2.5 transition-colors hover:text-primary"
       >
-        <Phone size={18} className="mt-0.5 shrink-0 text-primary-400" />
+        <Phone size={16} aria-hidden className="shrink-0 text-primary-400" />
         <span className="leading-relaxed">{PHONE_DISPLAY}</span>
       </a>
       <a
         href={`mailto:${EMAIL}`}
-        className="flex items-start gap-3 transition-colors hover:text-primary"
+        className="flex min-h-[2.25rem] items-center gap-2.5 transition-colors hover:text-primary"
       >
-        <Mail size={18} className="mt-0.5 shrink-0 text-primary-400" />
+        <Mail size={16} aria-hidden className="shrink-0 text-primary-400" />
         <span className="leading-relaxed">{EMAIL}</span>
       </a>
-      <p className="flex items-start gap-3">
-        <Clock size={18} className="mt-0.5 shrink-0 text-primary-400" />
+      <p className="flex items-start gap-2.5">
+        <Clock size={16} aria-hidden className="mt-1 shrink-0 text-primary-400" />
         <span className="leading-relaxed">Mon–Sat, 8am–6pm East Africa Time</span>
       </p>
-      <Link
-        href="/contact"
-        className="inline-flex items-center gap-2 font-semibold text-primary transition-colors hover:text-primary-600"
-      >
-        <MessageCircle size={18} className="shrink-0 text-accent-600" />
-        Contact us
-      </Link>
     </div>
   );
 }
@@ -201,21 +193,21 @@ async function CitiesBand() {
     <nav
       aria-label="Popular cities"
       data-footer-section="cities"
-      className="mt-10 border-t border-border pt-8"
+      className="mt-9 border-t border-border pt-6"
     >
-      <h2 className="mb-4 flex items-center gap-2 font-heading text-base font-semibold text-text-primary">
-        <CitiesCovered size={18} className="text-accent-600" />
+      <h2 className="mb-3 flex items-center gap-2 font-heading text-base font-semibold text-text-primary">
+        <CitiesCovered size={18} aria-hidden className="text-accent-600" />
         Popular cities
       </h2>
-      <ul className="flex flex-wrap gap-x-5 gap-y-2 text-base text-text-secondary">
+      <ul className="flex flex-wrap gap-x-5 gap-y-1 text-base text-text-secondary">
         {counted.map((c) => (
           <li key={c.city}>
             <Link
               href={`/properties/${slugifyCity(c.city)}`}
-              className="touch-target inline-block py-1 transition-colors hover:text-primary"
+              className="inline-block py-1 transition-colors hover:text-primary max-lg:min-h-touch"
             >
               {c.city}{" "}
-              <span className="text-text-secondary/80">
+              <span className="tabular-nums">
                 ({c._count.city.toLocaleString()})
               </span>
             </Link>
@@ -223,7 +215,7 @@ async function CitiesBand() {
         ))}
       </ul>
       {also.length > 0 && (
-        <p className="mt-4 text-base leading-relaxed text-text-secondary">
+        <p className="mt-3 text-base leading-relaxed text-text-secondary">
           <span className="font-semibold text-text-primary">
             Also covering:
           </span>{" "}
@@ -274,21 +266,23 @@ export function Footer({ variant = "full" }: { variant?: "full" | "legal" }) {
 
   return (
     <footer className="border-t border-border bg-surface">
-      <div className="mx-auto max-w-content px-4 pt-10 pb-[calc(5rem+env(safe-area-inset-bottom))] sm:pt-12 md:pt-16 md:pb-16">
+      <div className="mx-auto max-w-content px-4 pt-9 pb-[calc(5rem+env(safe-area-inset-bottom))] sm:pt-10 md:pt-12 md:pb-12">
 
-        {/* Brand + trust: full width, not a template column */}
-        <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
-          <div data-footer-section="brand">
+        {/* Wayfinding index: brand + contact anchor one column, link groups
+            share the remaining width so the footer reads in one glance. */}
+        <div className="grid gap-y-9 sm:grid-cols-2 lg:grid-cols-[1.35fr_3.45fr] lg:gap-x-10">
+          <div data-footer-section="brand" className="sm:col-span-2 lg:col-span-1 lg:pr-4">
             <Link
               href="/"
               className="font-heading text-lg font-bold tracking-tight text-primary sm:text-xl"
             >
               All Property <span className="text-accent-600">Link</span>
             </Link>
-            <p className="mt-2 max-w-md text-base text-text-secondary">
+            <p className="mt-2 max-w-xs text-base text-text-secondary">
               Properties, stays, fundis, and service providers across Kenya.
             </p>
-            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+            <ContactBlock />
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1">
               <SocialLink href={FACEBOOK_URL} label="Facebook">
                 <IconBrandFacebook size={18} aria-hidden />
               </SocialLink>
@@ -297,41 +291,29 @@ export function Footer({ variant = "full" }: { variant?: "full" | "legal" }) {
               </SocialLink>
             </div>
           </div>
-          <TrustBlock />
-        </div>
 
-        {/* Navigation: two columns sized by content, not template buckets */}
-        <nav
-          aria-label="Footer navigation"
-          className="mt-10 grid gap-8 border-t border-border pt-10 sm:grid-cols-2 lg:grid-cols-2 sm:gap-8"
-        >
-          <Column title="Browse" links={browseLinks} section="browse" />
-          <div>
-            <Column
-              title="Company"
-              links={companyLinks}
-              section="company"
-            />
-            <Column
-              title="Partner with us"
-              links={partnerLinks}
-              section="partner"
-            />
-          </div>
-        </nav>
+          <nav
+            aria-label="Footer navigation"
+            className="grid gap-x-8 gap-y-9 sm:col-span-2 sm:grid-cols-3 lg:col-span-1 lg:gap-x-10"
+          >
+            <Column title="Browse" links={browseLinks} section="browse" />
+            <Column title="Company" links={companyLinks} section="company" />
+            <Column title="Partner with us" links={partnerLinks} section="partner" />
+          </nav>
+        </div>
 
         <Suspense fallback={null}>
           <CitiesBand />
         </Suspense>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-border pt-6 sm:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-border pt-5 sm:flex-row">
           <p className="text-sm text-text-secondary">
             &copy; {new Date().getFullYear()} All Property Link. Built for
             Kenya.
           </p>
           <a
             href="#top"
-            className="touch-target inline-flex items-center gap-1.5 text-sm font-medium text-text-secondary transition-colors hover:text-primary"
+            className="inline-flex items-center gap-1.5 py-1 text-sm font-medium text-text-secondary transition-colors hover:text-primary max-lg:min-h-touch max-lg:py-2"
           >
             <ArrowUp size={16} aria-hidden />
             Back to top
