@@ -81,7 +81,7 @@ export function PropertiesPageClient({ searchParams, basePath = "/properties", s
   const [error, setError] = useState<string | null>(null)
   const [layout, setLayout] = useState<CatalogLayout>("grid")
 
-  const { city, propertyType, purpose, minPrice, maxPrice, bedrooms, page, search } = searchParams
+  const { city, propertyType, purpose, minPrice, maxPrice, minArea, maxArea, bedrooms, page, search } = searchParams
   const section = sectionProp ?? (basePath === "/airbnbs" ? "AIRBNB" : basePath === "/land" ? "LAND" : "PROPERTIES")
   const sort: CatalogSortKey = parseCatalogSort(searchParams.sort)
 
@@ -93,6 +93,8 @@ export function PropertiesPageClient({ searchParams, basePath = "/properties", s
     if (section) params.set("section", section)
     if (minPrice) params.set("minPrice", minPrice)
     if (maxPrice) params.set("maxPrice", maxPrice)
+    if (minArea) params.set("minArea", minArea)
+    if (maxArea) params.set("maxArea", maxArea)
     if (bedrooms) params.set("bedrooms", bedrooms)
     if (search) params.set("search", search)
     if (page) params.set("page", page)
@@ -111,7 +113,7 @@ export function PropertiesPageClient({ searchParams, basePath = "/properties", s
       setData(propData)
       setCities((cityCounts || []).map((c: { city: string; count: number }) => ({ city: c.city, _count: { city: c.count } })))
     }).catch(e => setError(e.message))
-  }, [city, propertyType, purpose, section, minPrice, maxPrice, bedrooms, page, search, sort])
+  }, [city, propertyType, purpose, section, minPrice, maxPrice, minArea, maxArea, bedrooms, page, search, sort])
 
   const hotspots: Hotspot[] = useMemo(() => {
     const top = [...cities].sort((a, b) => b._count.city - a._count.city).slice(0, 5)
@@ -140,7 +142,6 @@ export function PropertiesPageClient({ searchParams, basePath = "/properties", s
     out.sort = sort
     return out
   }, [searchParams, sort])
-
   return (
     <div className="bg-surface-secondary/40">
       <section className="mx-auto w-full max-w-content px-4 py-6">
@@ -154,6 +155,8 @@ export function PropertiesPageClient({ searchParams, basePath = "/properties", s
                 selectedPurpose={purpose}
                 minPrice={minPrice}
                 maxPrice={maxPrice}
+                minArea={minArea}
+                maxArea={maxArea}
                 bedrooms={bedrooms}
                 searchDefault={search}
                 hotspots={hotspots}

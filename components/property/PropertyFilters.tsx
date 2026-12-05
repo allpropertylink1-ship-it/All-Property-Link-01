@@ -16,6 +16,8 @@ interface PropertyFiltersProps {
   selectedPurpose?: string;
   minPrice?: string;
   maxPrice?: string;
+  minArea?: string;
+  maxArea?: string;
   bedrooms?: string;
   searchDefault?: string;
   hotspots?: RailHotspot[];
@@ -52,6 +54,8 @@ export function PropertyFilters({
   selectedPurpose,
   minPrice,
   maxPrice,
+  minArea,
+  maxArea,
   bedrooms,
   searchDefault,
   hotspots = [],
@@ -79,6 +83,8 @@ export function PropertyFilters({
 
       <input type="hidden" name="purpose" value={purpose} />
       <input type="hidden" name="bedrooms" value={beds} />
+      <input type="hidden" name="minArea" value={minArea || ""} />
+      <input type="hidden" name="maxArea" value={maxArea || ""} />
       {fixedCity !== undefined && <input type="hidden" name="city" value={fixedCity} />}
 
       <div>
@@ -217,6 +223,45 @@ export function PropertyFilters({
               min={0}
               inputMode="numeric"
               defaultValue={maxPrice || ""}
+              placeholder="No max"
+              className={`${fieldInput} px-2.5 py-2.5 lg:py-2`}
+            />
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <span className={`${sectionLabel} flex items-baseline justify-between`}>
+          Area (sq ft)
+          <span className="text-xs font-medium text-text-secondary">ft²</span>
+        </span>
+        <div className="grid grid-cols-2 gap-1.5">
+          <div>
+            <label htmlFor="filter-minArea" className="mb-1 block text-xs text-text-secondary">
+              Min
+            </label>
+            <input
+              id="filter-minArea"
+              name="minArea"
+              type="number"
+              min={0}
+              inputMode="numeric"
+              defaultValue={minArea || ""}
+              placeholder="No min"
+              className={`${fieldInput} px-2.5 py-2.5 lg:py-2`}
+            />
+          </div>
+          <div>
+            <label htmlFor="filter-maxArea" className="mb-1 block text-xs text-text-secondary">
+              Max
+            </label>
+            <input
+              id="filter-maxArea"
+              name="maxArea"
+              type="number"
+              min={0}
+              inputMode="numeric"
+              defaultValue={maxArea || ""}
               placeholder="No max"
               className={`${fieldInput} px-2.5 py-2.5 lg:py-2`}
             />

@@ -54,7 +54,7 @@ export default function LandCityPageClient({
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
 
-  const { minPrice, maxPrice, page } = searchParams;
+  const { minPrice, maxPrice, minArea, maxArea, page } = searchParams;
 
   useEffect(() => {
     setLoading(true);
@@ -65,6 +65,8 @@ export default function LandCityPageClient({
     params.set("section", "LAND");
     if (minPrice) params.set("minPrice", minPrice);
     if (maxPrice) params.set("maxPrice", maxPrice);
+    if (minArea) params.set("minArea", minArea);
+    if (maxArea) params.set("maxArea", maxArea);
     if (page) params.set("page", page);
     params.set("limit", "20");
 
@@ -90,7 +92,7 @@ export default function LandCityPageClient({
       })
       .catch(() => setNotFound(true))
       .finally(() => setLoading(false));
-  }, [city, minPrice, maxPrice, page]);
+  }, [city, minPrice, maxPrice, minArea, maxArea, page]);
 
   if (loading) {
     return (
@@ -128,6 +130,8 @@ export default function LandCityPageClient({
             selectedCity={resolvedCity}
             minPrice={minPrice}
             maxPrice={maxPrice}
+            minArea={minArea}
+            maxArea={maxArea}
           />
         </FilterPanel>
         <div>

@@ -59,12 +59,16 @@ export default function SearchPageClient({
   propertyType,
   sortParam,
   currentPage,
+  minArea,
+  maxArea,
 }: {
   q: string;
   city?: string;
   propertyType?: string;
   sortParam?: string;
   currentPage: number;
+  minArea?: string;
+  maxArea?: string;
 }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -87,6 +91,8 @@ export default function SearchPageClient({
       params.set("search", q);
       if (city) params.set("city", city);
       if (propertyType) params.set("type", propertyType);
+      if (minArea) params.set("minArea", minArea);
+      if (maxArea) params.set("maxArea", maxArea);
       const api = catalogSortToApi(sort);
       params.set("sort", api.sort);
       params.set("order", api.order);
@@ -157,6 +163,8 @@ export default function SearchPageClient({
     q: q || undefined,
     city,
     propertyType,
+    minArea,
+    maxArea,
     sort,
   };
 

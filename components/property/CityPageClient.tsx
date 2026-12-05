@@ -95,7 +95,7 @@ export default function CityPageClient({
   const [error, setError] = useState<string | null>(null);
   const [layout, setLayout] = useState<CatalogLayout>("grid");
 
-  const { propertyType, purpose, section: sectionParam, minPrice, maxPrice, bedrooms, page, search } = searchParams;
+  const { propertyType, purpose, section: sectionParam, minPrice, maxPrice, minArea, maxArea, bedrooms, page, search } = searchParams;
   const section = sectionParam || "PROPERTIES";
   const sort: CatalogSortKey = parseCatalogSort(searchParams.sort);
 
@@ -110,6 +110,8 @@ export default function CityPageClient({
     params.set("section", section);
     if (minPrice) params.set("minPrice", minPrice);
     if (maxPrice) params.set("maxPrice", maxPrice);
+    if (minArea) params.set("minArea", minArea);
+    if (maxArea) params.set("maxArea", maxArea);
     if (bedrooms) params.set("bedrooms", bedrooms);
     if (search) params.set("search", search);
     if (page) params.set("page", page);
@@ -144,7 +146,7 @@ export default function CityPageClient({
       })
       .catch((e: Error) => setError(e.message))
       .finally(() => setLoading(false));
-  }, [city, propertyType, purpose, section, minPrice, maxPrice, bedrooms, page, search, sort]);
+  }, [city, propertyType, purpose, section, minPrice, maxPrice, minArea, maxArea, bedrooms, page, search, sort]);
 
   const hotspots: Hotspot[] = useMemo(() => {
     const top = [...cities]
@@ -216,6 +218,8 @@ export default function CityPageClient({
                 selectedPurpose={purpose}
                 minPrice={minPrice}
                 maxPrice={maxPrice}
+                minArea={minArea}
+                maxArea={maxArea}
                 bedrooms={bedrooms}
                 searchDefault={search}
                 hotspots={hotspots}

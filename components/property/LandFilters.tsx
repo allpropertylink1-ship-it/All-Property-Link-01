@@ -3,6 +3,8 @@ interface LandFiltersProps {
   selectedCity?: string;
   minPrice?: string;
   maxPrice?: string;
+  minArea?: string;
+  maxArea?: string;
 }
 
 export function LandFilters({
@@ -10,6 +12,8 @@ export function LandFilters({
   selectedCity,
   minPrice,
   maxPrice,
+  minArea,
+  maxArea,
 }: LandFiltersProps) {
   return (
     <form method="GET" className="space-y-6 rounded-md border border-border bg-surface p-6">
@@ -55,6 +59,35 @@ export function LandFilters({
             name="maxPrice"
             type="number"
             defaultValue={maxPrice || ""}
+            placeholder="Any"
+            className="w-full rounded-lg border border-border px-4 py-3 text-sm text-text-primary focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
+          />
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
+        <div>
+          <label htmlFor="minArea" className="mb-1 block text-sm font-medium text-text-primary">
+            Min area (ft²)
+          </label>
+          <input
+            id="minArea"
+            name="minArea"
+            type="number"
+            defaultValue={minArea || ""}
+            placeholder="0"
+            className="w-full rounded-lg border border-border px-4 py-3 text-sm text-text-primary focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
+          />
+        </div>
+        <div>
+          <label htmlFor="maxArea" className="mb-1 block text-sm font-medium text-text-primary">
+            Max area (ft²)
+          </label>
+          <input
+            id="maxArea"
+            name="maxArea"
+            type="number"
+            defaultValue={maxArea || ""}
             placeholder="Any"
             className="w-full rounded-lg border border-border px-4 py-3 text-sm text-text-primary focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
           />

@@ -201,6 +201,11 @@ export function BrowseResultsGrid({
       if (searchParams.propertyType) {
         chips.push({ key: "propertyType", label: searchParams.propertyType, onRemove: () => onFilterRemove("propertyType") });
       }
+      if (searchParams.minArea || searchParams.maxArea) {
+        const min = searchParams.minArea ? `${Number(searchParams.minArea).toLocaleString()} ft²` : "Any";
+        const max = searchParams.maxArea ? `${Number(searchParams.maxArea).toLocaleString()} ft²` : "Any";
+        chips.push({ key: "area", label: `${min} - ${max}`, onRemove: () => { onFilterRemove("minArea"); onFilterRemove("maxArea"); } });
+      }
     } else {
       if (serviceFilter !== "ALL") {
         const labels: Record<string, string> = {
@@ -253,6 +258,8 @@ export function BrowseResultsGrid({
     params.delete("city");
     params.delete("minPrice");
     params.delete("maxPrice");
+    params.delete("minArea");
+    params.delete("maxArea");
     params.delete("propertyType");
     params.delete("category");
     params.delete("search");

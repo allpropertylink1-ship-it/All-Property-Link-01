@@ -32,7 +32,10 @@ interface BrowseFilterRailProps {
   onAssetChange: (value: string) => void;
   minPrice: string;
   maxPrice: string;
+  minArea: string;
+  maxArea: string;
   onPriceChange: (key: "minPrice" | "maxPrice", value: string) => void;
+  onAreaChange: (key: "minArea" | "maxArea", value: string) => void;
   bedrooms: string;
   onBedroomsChange: (value: string) => void;
   hotspots: BrowseRailHotspot[];
@@ -128,7 +131,10 @@ export function BrowseFilterRail({
   onAssetChange,
   minPrice,
   maxPrice,
+  minArea,
+  maxArea,
   onPriceChange,
+  onAreaChange,
   bedrooms,
   onBedroomsChange,
   hotspots,
@@ -296,6 +302,48 @@ export function BrowseFilterRail({
                 inputMode="numeric"
                 value={maxPrice}
                 onChange={(e) => onPriceChange("maxPrice", e.target.value)}
+                placeholder="No max"
+                className={`${fieldInput} px-2.5 py-2.5 tabular-nums lg:py-2`}
+              />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 5b — Area (properties only) */}
+      {isProperties && (
+        <div>
+          <span className={`${sectionLabel} flex items-baseline justify-between`}>
+            Area (sq ft)
+            <span className="text-xs font-medium text-text-secondary">ft²</span>
+          </span>
+          <div className="grid grid-cols-2 gap-1.5">
+            <div>
+              <label htmlFor="rail-minArea" className="mb-1 block text-xs text-text-secondary">
+                Min
+              </label>
+              <input
+                id="rail-minArea"
+                type="number"
+                min={0}
+                inputMode="numeric"
+                value={minArea}
+                onChange={(e) => onAreaChange("minArea", e.target.value)}
+                placeholder="No min"
+                className={`${fieldInput} px-2.5 py-2.5 tabular-nums lg:py-2`}
+              />
+            </div>
+            <div>
+              <label htmlFor="rail-maxArea" className="mb-1 block text-xs text-text-secondary">
+                Max
+              </label>
+              <input
+                id="rail-maxArea"
+                type="number"
+                min={0}
+                inputMode="numeric"
+                value={maxArea}
+                onChange={(e) => onAreaChange("maxArea", e.target.value)}
                 placeholder="No max"
                 className={`${fieldInput} px-2.5 py-2.5 tabular-nums lg:py-2`}
               />

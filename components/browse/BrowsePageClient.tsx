@@ -265,6 +265,8 @@ export default function BrowsePageClient() {
       if (searchParams.get("city")) params.set("city", searchParams.get("city")!);
       if (searchParams.get("minPrice")) params.set("minPrice", searchParams.get("minPrice")!);
       if (searchParams.get("maxPrice")) params.set("maxPrice", searchParams.get("maxPrice")!);
+      if (searchParams.get("minArea")) params.set("minArea", searchParams.get("minArea")!);
+      if (searchParams.get("maxArea")) params.set("maxArea", searchParams.get("maxArea")!);
       if (searchParams.get("propertyType")) params.set("type", searchParams.get("propertyType")!);
       if (searchParams.get("category")) params.set("category", searchParams.get("category")!);
       if (searchParams.get("bedrooms")) params.set("bedrooms", searchParams.get("bedrooms")!);
@@ -386,6 +388,8 @@ export default function BrowsePageClient() {
   const assetType = searchParams.get("propertyType") ?? "";
   const minPrice = searchParams.get("minPrice") ?? "";
   const maxPrice = searchParams.get("maxPrice") ?? "";
+  const minArea = searchParams.get("minArea") ?? "";
+  const maxArea = searchParams.get("maxArea") ?? "";
   const bedrooms = searchParams.get("bedrooms") ?? "";
 
   const hotspots = useMemo(() => {
@@ -412,6 +416,8 @@ export default function BrowsePageClient() {
     params.delete("city");
     params.delete("minPrice");
     params.delete("maxPrice");
+    params.delete("minArea");
+    params.delete("maxArea");
     params.delete("propertyType");
     params.delete("bedrooms");
     params.delete("purpose");
@@ -496,7 +502,13 @@ export default function BrowsePageClient() {
               }}
               minPrice={minPrice}
               maxPrice={maxPrice}
+              minArea={minArea}
+              maxArea={maxArea}
               onPriceChange={(key, v) => {
+                if (v) handleFilterChange(key, v);
+                else handleFilterRemove(key);
+              }}
+              onAreaChange={(key, v) => {
                 if (v) handleFilterChange(key, v);
                 else handleFilterRemove(key);
               }}

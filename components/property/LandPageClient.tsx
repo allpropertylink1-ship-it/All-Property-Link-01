@@ -26,7 +26,7 @@ export function LandPageClient({ searchParams }: Props) {
   const [cities, setCities] = useState<City[]>([])
   const [error, setError] = useState<string | null>(null)
 
-  const { city, search, minPrice, maxPrice, page } = searchParams
+  const { city, search, minPrice, maxPrice, minArea, maxArea, page } = searchParams
 
   useEffect(() => {
     const params = new URLSearchParams()
@@ -35,6 +35,8 @@ export function LandPageClient({ searchParams }: Props) {
     if (search) params.set("search", search)
     if (minPrice) params.set("minPrice", minPrice)
     if (maxPrice) params.set("maxPrice", maxPrice)
+    if (minArea) params.set("minArea", minArea)
+    if (maxArea) params.set("maxArea", maxArea)
     if (page) params.set("page", page)
     params.set("limit", "20")
     params.set("featuredFirst", "1")
@@ -46,7 +48,7 @@ export function LandPageClient({ searchParams }: Props) {
       setData(propData)
       setCities((cityCounts || []).map((c: { city: string; count: number }) => ({ city: c.city, _count: { city: c.count } })))
     }).catch(e => setError(e.message))
-  }, [city, search, minPrice, maxPrice, page])
+  }, [city, search, minPrice, maxPrice, minArea, maxArea, page])
 
   if (error) return <div className="mx-auto max-w-7xl px-4 py-8"><p className="text-center text-red-600">{error}</p></div>
   if (!data) return <div className="mx-auto max-w-7xl px-4 py-8"><p className="text-center text-text-secondary">Loading land & plots...</p></div>
@@ -70,6 +72,8 @@ export function LandPageClient({ searchParams }: Props) {
             selectedCity={city}
             minPrice={searchParams.minPrice}
             maxPrice={searchParams.maxPrice}
+            minArea={searchParams.minArea}
+            maxArea={searchParams.maxArea}
           />
         </FilterPanel>
         <div>
@@ -81,7 +85,7 @@ export function LandPageClient({ searchParams }: Props) {
             <div className="mt-8 flex flex-wrap justify-center gap-2">
               {Array.from({ length: data.totalPages }, (_, i) => i + 1).map((p) => (
                 <a key={p}
-                  href={`/land?page=${p}${city ? `&city=${city}` : ""}${search ? `&search=${search}` : ""}${minPrice ? `&minPrice=${minPrice}` : ""}${maxPrice ? `&maxPrice=${maxPrice}` : ""}`}
+                  href={`/land?page=${p}${city ? `&city=${city}` : ""}${search ? `&search=${search}` : ""}${minPrice ? `&minPrice=${minPrice}` : ""}${maxPrice ? `&maxPrice=${maxPrice}` : ""}${minArea ? `&minArea=${minArea}` : ""}${maxArea ? `&maxArea=${maxArea}` : ""}`}
                   className={`touch-target inline-flex items-center justify-center rounded-lg border px-4 py-2 text-sm ${p === data.page ? "border-primary-600 bg-primary-600 text-white" : "border-border text-text-secondary hover:bg-surface-secondary"}`}>
                   {p}
                 </a>

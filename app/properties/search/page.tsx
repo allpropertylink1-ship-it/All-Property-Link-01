@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 interface Props {
-  searchParams: { q?: string; city?: string; propertyType?: string; sort?: string; page?: string };
+  searchParams: { q?: string; city?: string; propertyType?: string; sort?: string; page?: string; minArea?: string; maxArea?: string };
 }
 
 export default function SearchPage({ searchParams }: Props) {
@@ -24,6 +24,8 @@ export default function SearchPage({ searchParams }: Props) {
       propertyType={searchParams.propertyType}
       sortParam={searchParams.sort}
       currentPage={page}
+      minArea={searchParams.minArea}
+      maxArea={searchParams.maxArea}
     />
   );
 }
