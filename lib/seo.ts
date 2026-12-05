@@ -1,7 +1,7 @@
-export function siteUrl(): string {
+﻿export function siteUrl(): string {
   const configured = process.env.SITE_URL;
   if (configured) return configured.replace(/\/+$/, "");
-  return "https://www.allpropertylink.co.ke";
+  return "https://www.allpropertylink.com";
 }
 
 export function slugifyCity(city: string): string {

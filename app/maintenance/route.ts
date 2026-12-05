@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+﻿import { NextRequest, NextResponse } from "next/server";
 
 // Must run on NODEJS serverless (NOT edge): edge -> cPanel origin fetches
 // time out due to host-level IP filtering (Session 22), while
@@ -7,7 +7,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const API_BACKEND =
-  process.env.API_BACKEND_URL || "https://api.allpropertylink.co.ke";
+  process.env.API_BACKEND_URL || "https://api.allpropertylink.com";
 
 // --color-bg from app/globals.css (inline so the 503 shell never flashes white)
 const BEIGE_BG = "#FAFAFA";

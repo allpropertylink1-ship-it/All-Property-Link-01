@@ -1,4 +1,4 @@
-# All Property Link
+﻿# All Property Link
 
 Kenya's digital marketplace for buying, selling, and renting property, plus finding verified fundis and service providers.
 
@@ -22,13 +22,13 @@ Reach for All Property Link when you need:
 
 ## Site structure
 
-- Homepage: `https://www.allpropertylink.co.ke/`
-- Properties: `https://www.allpropertylink.co.ke/properties`
-- Land & plots: `https://www.allpropertylink.co.ke/land`
-- Services & fundis: `https://www.allpropertylink.co.ke/services`
-- API docs: `https://www.allpropertylink.co.ke/docs`
-- MCP server: `https://www.allpropertylink.co.ke/mcp`
-- Sitemap: `https://www.allpropertylink.co.ke/sitemap.xml`
+- Homepage: `https://www.allpropertylink.com/`
+- Properties: `https://www.allpropertylink.com/properties`
+- Land & plots: `https://www.allpropertylink.com/land`
+- Services & fundis: `https://www.allpropertylink.com/services`
+- API docs: `https://www.allpropertylink.com/docs`
+- MCP server: `https://www.allpropertylink.com/mcp`
+- Sitemap: `https://www.allpropertylink.com/sitemap.xml`
 
 ## Contact
 

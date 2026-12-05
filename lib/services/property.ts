@@ -1,4 +1,4 @@
-﻿import { cache } from "react";
+import { cache } from "react";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "https://api.allpropertylink.com";
 
@@ -125,6 +125,22 @@ export const getProperties = cache(async (filters: PropertyFilters = {}): Promis
   return data || { properties: [], total: 0, page: 1, pageSize: filters.pageSize || 20, totalPages: 0 };
 });
 
+export interface PlatformStats {
+  properties: number;
+  fundis: number;
+  providers: number;
+}
+
+/**
+ * Site-wide catalogue totals for the homepage social-proof stats.
+ * Backed by GET /api/stats, which counts every live listing (all property
+ * types/purposes, both service shelves) — not the rotating homepage shelves.
+ */
+export const getPlatformStats = cache(async (): Promise<PlatformStats> => {
+  const data = await fetchApi<PlatformStats>("/api/stats");
+  return data || { properties: 0, fundis: 0, providers: 0 };
+});
+
 export const getPropertyBySlug = cache(async (slug: string): Promise<PropertyDetail | null> => {
   const data = await fetchApi<{ property: PropertyDetail | null }>(`/api/properties/${encodeURIComponent(slug)}`);
   return data?.property ?? null;
@@ -246,7 +262,7 @@ export async function publishProperty(id: string): Promise<MutateResult> {
   try {
     const { serverFetch } = await import("@/lib/auth-utils");
     const res = await serverFetch(`/api/admin/properties/${encodeURIComponent(id)}/publish`, {
-      method: "POST", headers: { "Content-Type": "application/json" },
+      method: "POST",
     });
     if (!res.ok) return { success: false, error: `API returned ${res.status}` };
     return { success: true };

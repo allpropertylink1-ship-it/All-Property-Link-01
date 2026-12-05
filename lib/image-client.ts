@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Client-side image pipeline: downscale in-browser (canvas) then upload to the
  * API's local-storage endpoint (/api/upload/public). Server has no native
  * image lib, so compression happens here before the bytes ever leave the device.
@@ -87,7 +87,7 @@ export async function downscaleImage(
 
 const API_BACKEND =
   (typeof process !== "undefined" && (process.env.NEXT_PUBLIC_API_URL as string | undefined)) ||
-  "https://api.allpropertylink.co.ke";
+  "https://api.allpropertylink.com";
 
 /**
  * Downscale then upload to local storage.

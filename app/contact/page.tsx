@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import ContactForm from "@/components/contact/ContactForm";
 import { FAQSchema } from "@/components/faq/FAQSchema";
 
@@ -125,7 +125,7 @@ export default function ContactPage() {
           },
         ]}
         pageTitle="Contact All Property Link — FAQ"
-        pageUrl="https://www.allpropertylink.co.ke/contact"
+        pageUrl="https://www.allpropertylink.com/contact"
       />
     </>
   );

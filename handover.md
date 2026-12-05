@@ -1,4 +1,4 @@
-# Handover — Session 1
+﻿# Handover — Session 1
 
 ## Goal
 Separate monolithic Next.js into scalable Vercel frontends + Railway Express API with JWT auth (httpOnly cookies). Add user-facing features: Google OAuth, KYC verification, ProfileButton. Deploy and test end-to-end.
@@ -73,7 +73,7 @@ Separate monolithic Next.js into scalable Vercel frontends + Railway Express API
    - `https://allpropertylink-amber.vercel.app`
    - `http://localhost:3000` (for dev)
    - Admin panel domain not needed (Google removed from admin login)
-2. **Resend domain verification** — Verify a domain (e.g. `allpropertylink.co.ke`) in Resend dashboard so OTP emails work for all users (currently only reach `allpropertylink1@gmail.com`)
+2. **Resend domain verification** — Verify a domain (e.g. `allpropertylink.com`) in Resend dashboard so OTP emails work for all users (currently only reach `allpropertylink1@gmail.com`)
 3. **Railway auto-deploy** — Install Railway GitHub app on `allpropertylink1-ship-it/backend-api` so deploys trigger on push
 4. **Test full flow** — Register new user → verify OTP → login → submit KYC documents → check admin panel review page
 5. **Admin panel** — Verify builds clean and deploy if needed

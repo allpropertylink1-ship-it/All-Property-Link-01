@@ -1,7 +1,7 @@
-import { cache } from "react";
+﻿import { cache } from "react";
 import { headers } from "next/headers";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "https://api.allpropertylink.co.ke";
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "https://api.allpropertylink.com";
 
 export interface SiteStatus {
   maintenanceMode: boolean;

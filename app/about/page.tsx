@@ -191,7 +191,7 @@ export default function AboutPage() {
           },
         ]}
         pageTitle="About All Property Link — FAQ"
-        pageUrl="https://www.allpropertylink.co.ke/about"
+        pageUrl="https://www.allpropertylink.com/about"
       />
     </>
   );

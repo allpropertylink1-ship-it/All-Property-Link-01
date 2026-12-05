@@ -1,4 +1,4 @@
-interface SessionUser {
+﻿interface SessionUser {
   id: string
   email: string
   firstName: string
@@ -20,7 +20,7 @@ interface SessionUser {
   ageConfirmed?: boolean
 }
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://api.allpropertylink.co.ke"
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://api.allpropertylink.com"
 
 import { cache } from "react";
 

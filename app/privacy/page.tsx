@@ -1,4 +1,4 @@
-export const revalidate = 86400;
+﻿export const revalidate = 86400;
 
 const LAST_UPDATED = "July 3, 2026";
 
@@ -21,7 +21,7 @@ export default function PrivacyPage() {
           <section className="space-y-6 text-text-secondary leading-relaxed">
             <section>
               <h2 className="font-heading text-2xl font-semibold text-text-primary">1. Introduction</h2>
-              <p className="mt-2">Welcome to All Property Link ("we", "our", "us"). We are committed to protecting your personal information and your right to privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit allpropertylink.co.ke and use our services. We comply with the Kenya Data Protection Act, 2019 and its regulations, as well as applicable international data protection standards.</p>
+              <p className="mt-2">Welcome to All Property Link ("we", "our", "us"). We are committed to protecting your personal information and your right to privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit allpropertylink.com and use our services. We comply with the Kenya Data Protection Act, 2019 and its regulations, as well as applicable international data protection standards.</p>
             </section>
 
             <section>
@@ -116,7 +116,7 @@ export default function PrivacyPage() {
                 <li><strong>Right to withdraw consent:</strong> Where processing is based on consent</li>
                 <li><strong>Right to lodge a complaint:</strong> With the Office of the Data Protection Commissioner (ODPC) Kenya</li>
               </ul>
-              <p className="mt-2">To exercise these rights, contact us at privacy@allpropertylink.co.ke or use account settings in your dashboard. We respond within 30 days as required by law.</p>
+              <p className="mt-2">To exercise these rights, contact us at privacy@allpropertylink.com or use account settings in your dashboard. We respond within 30 days as required by law.</p>
             </section>
 
             <section>
@@ -136,7 +136,7 @@ export default function PrivacyPage() {
 
             <section>
               <h2 className="font-heading text-2xl font-semibold text-text-primary">11. Children's Privacy</h2>
-              <p className="mt-2">Our services are not directed to children under 18. We do not knowingly collect personal information from children. If you believe we have collected data from a minor, contact us at privacy@allpropertylink.co.ke.</p>
+              <p className="mt-2">Our services are not directed to children under 18. We do not knowingly collect personal information from children. If you believe we have collected data from a minor, contact us at privacy@allpropertylink.com.</p>
             </section>
 
             <section>
@@ -149,10 +149,10 @@ export default function PrivacyPage() {
               <p className="mt-2">For questions, complaints, or to exercise your data protection rights:</p>
               <address className="mt-2 not-italic leading-relaxed">
                 <p>All Property Link Kenya Limited</p>
-                <p>Email: privacy@allpropertylink.co.ke</p>
+                <p>Email: privacy@allpropertylink.com</p>
                 <p>Phone: +254 700 000 000</p>
                 <p>Address: Nairobi, Kenya</p>
-                <p>Data Protection Officer: dpo@allpropertylink.co.ke</p>
+                <p>Data Protection Officer: dpo@allpropertylink.com</p>
               </address>
               <p className="mt-2">You may also lodge a complaint with the Office of the Data Protection Commissioner, Kenya: <a href="https://www.odpc.go.ke" className="text-primary-600 hover:underline" target="_blank" rel="noopener noreferrer">odpc.go.ke</a></p>
             </section>

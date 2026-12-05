@@ -1,8 +1,8 @@
-import { cache } from "react"
+﻿import { cache } from "react"
 
 const API_BASE =
   process.env.NEXT_PUBLIC_API_URL ||
-  "https://api.allpropertylink.co.ke"
+  "https://api.allpropertylink.com"
 
 export interface ReviewAuthor {
   firstName: string

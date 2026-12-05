@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 
 export const revalidate = 86400;
 
@@ -33,7 +33,7 @@ export default function TermsPage() {
               <section aria-labelledby="introduction">
                 <h2 id="introduction">1. Introduction</h2>
                 <p>
-                  Welcome to All Property Link Kenya ("Platform", "we", "us", or "our"). These Terms of Service ("Terms") govern your access to and use of our real estate platform operating at allpropertylink.co.ke and any associated mobile applications (collectively, the "Services").
+                  Welcome to All Property Link Kenya ("Platform", "we", "us", or "our"). These Terms of Service ("Terms") govern your access to and use of our real estate platform operating at allpropertylink.com and any associated mobile applications (collectively, the "Services").
                 </p>
                 <p>
                   By accessing or using our Services, you agree to be bound by these Terms. If you do not agree to these Terms, you may not access or use the Services. Your continued use of the Services after any changes to these Terms constitutes acceptance of those changes.
@@ -351,7 +351,7 @@ export default function TermsPage() {
                 <p>You may not assign these Terms without our prior written consent. We may assign these Terms freely.</p>
 
                 <h3>16.5 Notices</h3>
-                <p>Notices to us shall be sent to: legal@allpropertylink.co.ke or All Property Link Kenya, [Registered Address], Nairobi, Kenya. Notices to you shall be sent to your registered email address.</p>
+                <p>Notices to us shall be sent to: legal@allpropertylink.com or All Property Link Kenya, [Registered Address], Nairobi, Kenya. Notices to you shall be sent to your registered email address.</p>
 
                 <h3>16.6 Language</h3>
                 <p>These Terms are in English. In case of any discrepancy with a translated version, the English version prevails.</p>
@@ -361,8 +361,8 @@ export default function TermsPage() {
                 <h2 id="contact">17. Contact Us</h2>
                 <address className="not-italic">
                   <p><strong>All Property Link Kenya</strong></p>
-                  <p>Email: legal@allpropertylink.co.ke</p>
-                  <p>Support: support@allpropertylink.co.ke</p>
+                  <p>Email: legal@allpropertylink.com</p>
+                  <p>Support: support@allpropertylink.com</p>
                   <p>Phone: +254 7XX XXX XXX</p>
                   <p>Address: [Registered Office Address], Nairobi, Kenya</p>
                   <p>EARB Registration: [Registration Number]</p>

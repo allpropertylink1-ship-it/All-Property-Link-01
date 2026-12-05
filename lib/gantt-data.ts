@@ -1,4 +1,4 @@
-/**
+﻿/**
  * All Property Link — Master Gantt Data
  * Source: contracts (Web Development Proposal 45d + SEO Agreement 1 Aug–22 Dec 2026) +
  *         docs/00-master-plan.md Wk1-10 (281h) + tasks/todo.md T1-T16 + platform-model.md
@@ -94,7 +94,7 @@ export const ganttSeries: GanttTask[] = [
   { id: "ph4-1", name: "Cross-browser + responsive audits", parentId: "ph4", startTime: "2026-08-10", endTime: "2026-08-15", progress: DONE, wbs: "4.1", workstream: "Build", owner: "You", priority: "P0", status: "Done", deliverable: "375/768/1024/1440, Chrome/Firefox/Safari" },
   { id: "ph4-2", name: "Core Web Vitals (LCP<1.5s, lazy, caching, minify)", parentId: "ph4", startTime: "2026-08-12", endTime: "2026-08-18", progress: DONE, wbs: "4.2", workstream: "Build", owner: "You", priority: "P0", status: "Done", deliverable: "ISR 120/60/30s, s-maxage, stale-while-revalidate" },
   { id: "ph4-3", name: "Security hardening (SSL, hashing, CSRF, helmet)", parentId: "ph4", startTime: "2026-08-14", endTime: "2026-08-18", progress: DONE, wbs: "4.3", workstream: "Build", owner: "You", priority: "P0", status: "Done", deliverable: "Let's Encrypt, bcrypt, csrfProtection, ModSecurity" },
-  { id: "ph4-4", name: "Production deploy + DNS + handover walkthrough", parentId: "ph4", startTime: "2026-08-16", endTime: "2026-08-22", progress: DONE, wbs: "4.4", workstream: "Infra", owner: "You", priority: "P0", status: "Done", deliverable: "cPanel api.allpropertylink.co.ke, Vercel www, handover doc" },
+  { id: "ph4-4", name: "Production deploy + DNS + handover walkthrough", parentId: "ph4", startTime: "2026-08-16", endTime: "2026-08-22", progress: DONE, wbs: "4.4", workstream: "Infra", owner: "You", priority: "P0", status: "Done", deliverable: "cPanel api.allpropertylink.com, Vercel www, handover doc" },
   { id: "ph4-5", name: "SEO baseline (semantic HTML, sitemap 452 URLs, schema)", parentId: "ph4", startTime: "2026-08-15", endTime: "2026-08-22", progress: DONE, wbs: "4.5", workstream: "Content", owner: "You", priority: "P0", status: "Done", deliverable: "robots/sitemap www, JSON-LD RealEstate/Breadcrumb/SearchAction" },
 
   // ── Phase V — Import-v2 Full Redo (T1-T16) ──
@@ -136,7 +136,7 @@ export const ganttSeries: GanttTask[] = [
   // ── Phase VIII — Infra & Ops (parallel) ──
   { id: "ph8", name: "Phase VIII — Infra & Hardening", startTime: "2026-06-22", endTime: "2026-10-03", progress: DONE, wbs: "8", workstream: "Infra", owner: "You", priority: "P0", status: "In Progress", deliverable: "Hosting, DNS, monitoring, hardening", barBackgroundColor: BRAND.grey },
   { id: "ph8-1", name: "cPanel harden: whitelist IP + enable SSH (uurpnicr)", parentId: "ph8", startTime: "2026-09-16", endTime: "2026-09-17", progress: TODO, wbs: "8.1", workstream: "Infra", owner: "You", priority: "P0", status: "Not Started", deliverable: "Imunify360 whitelist + cloudlinux-selector CLI", barBackgroundColor: BRAND.warning },
-  { id: "ph8-2", name: "Brevo domain verification (allpropertylink.co.ke DKIM)", parentId: "ph8", startTime: "2026-09-16", endTime: "2026-09-17", progress: TODO, wbs: "8.2", workstream: "Infra", owner: "You", priority: "P0", status: "Not Started", deliverable: "DKIM/SPF live, OTP emails to real domains" },
+  { id: "ph8-2", name: "Brevo domain verification (allpropertylink.com DKIM)", parentId: "ph8", startTime: "2026-09-16", endTime: "2026-09-17", progress: TODO, wbs: "8.2", workstream: "Infra", owner: "You", priority: "P0", status: "Not Started", deliverable: "DKIM/SPF live, OTP emails to real domains" },
   { id: "ph8-3", name: "AT Sender ID AllPropertyLink (KES 7K Safaricom)", parentId: "ph8", startTime: "2026-09-16", endTime: "2026-09-20", progress: TODO, wbs: "8.3", workstream: "Infra", owner: "You", priority: "P1", status: "Not Started", deliverable: "SMS from registered sender" },
   { id: "ph8-4", name: "Redis provision (rate-limit + BullMQ)", parentId: "ph8", startTime: "2026-09-22", endTime: "2026-09-24", progress: TODO, wbs: "8.4", workstream: "Infra", owner: "You", priority: "P1", status: "Not Started", deliverable: "Shared limiter + queue" },
   { id: "ph8-5", name: "Monitoring: Sentry + BetterStack + Vercel Analytics", parentId: "ph8", startTime: "2026-08-22", endTime: "2026-09-01", progress: DONE, wbs: "8.5", workstream: "Infra", owner: "You", priority: "P1", status: "Done", deliverable: "Error tracking + uptime" },

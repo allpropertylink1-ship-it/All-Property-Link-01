@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+﻿import type { Metadata } from "next"
 import { FAQSchema } from "@/components/faq/FAQSchema"
 
 export const revalidate = 60
@@ -71,7 +71,7 @@ export default function LandGuidePage() {
           },
         ]}
         pageTitle="Buying Land in Kenya FAQ"
-        pageUrl="https://www.allpropertylink.co.ke/land/guide"
+        pageUrl="https://www.allpropertylink.com/land/guide"
       />
     </>
   )

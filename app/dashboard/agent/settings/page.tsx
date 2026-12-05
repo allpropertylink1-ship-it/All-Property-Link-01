@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState, useEffect, useRef } from "react"
 import Image from "next/image"
@@ -112,7 +112,7 @@ export default function AgentSettingsPage() {
     setPwLoading(false)
   }
 
-  const referralLink = user?.agentCode ? `https://allpropertylink.co.ke/auth/register?ref=${user.agentCode}` : ""
+  const referralLink = user?.agentCode ? `https://allpropertylink.com/auth/register?ref=${user.agentCode}` : ""
 
   // Fetch current avatar/regions on mount
   useEffect(() => {

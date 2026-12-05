@@ -1,4 +1,4 @@
-/** @type {import('next').NextConfig} */
+﻿/** @type {import('next').NextConfig} */
 
 const isDev = process.env.NODE_ENV === "development";
 const scriptSrc = isDev ? "'self' 'unsafe-inline' 'unsafe-eval'" : "'self' 'unsafe-inline'";
@@ -27,11 +27,11 @@ const nextConfig = {
       },
       {
         protocol: "https",
-        hostname: "api.allpropertylink.co.ke",
+        hostname: "api.allpropertylink.com",
       },
       {
         protocol: "https",
-        hostname: "allpropertylink.co.ke",
+        hostname: "allpropertylink.com",
       },
       {
         protocol: "https",

@@ -1,4 +1,4 @@
-export function optimizeImageUrl(url: string, width: number): string {
+﻿export function optimizeImageUrl(url: string, width: number): string {
   if (!url) return url
   // Local uploads: keep relative so the browser loads them same-origin
   // through the serverless /uploads proxy route (the cPanel origin is not
@@ -6,7 +6,7 @@ export function optimizeImageUrl(url: string, width: number): string {
   if (url.startsWith("/uploads/")) {
     return url
   }
-  if (url.includes("/uploads/") && url.includes("api.allpropertylink.co.ke")) {
+  if (url.includes("/uploads/") && url.includes("api.allpropertylink.com")) {
     return url
   }
   if (url.includes("images.pexels.com/")) {

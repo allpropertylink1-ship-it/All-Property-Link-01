@@ -1,6 +1,6 @@
-﻿import type { Metadata } from "next"
+import type { Metadata } from "next"
 import { HomePageClient } from "./HomePageClient"
-import { getProperties } from "@/lib/services/property"
+import { getProperties, getPlatformStats } from "@/lib/services/property"
 import { getServiceListings, type ServiceListingCard } from "@/lib/services/service"
 import type { ProfileRow } from "@/components/home/ProfileCard"
 import { FAQSchema } from "@/components/faq/FAQSchema"
@@ -43,13 +43,14 @@ function toProfileRows(services: ServiceListingCard[]): ProfileRow[] {
 }
 
 export default async function HomePage() {
-  const [latest, airbnbs, land, featured, fundis, providers] = await Promise.all([
+  const [latest, airbnbs, land, featured, fundis, providers, stats] = await Promise.all([
     getProperties({ pageSize: 24, homepage: true, homepageSection: "PROPERTIES" }),
     getProperties({ purpose: "FOR_RENT_SHORT_TERM", pageSize: 8, homepage: true, homepageSection: "AIRBNB" }),
     getProperties({ propertyType: "LAND", pageSize: 8, homepage: true, homepageSection: "LAND" }),
     getProperties({ pageSize: 6, homepage: true, homepageSection: "FEATURED" }),
     getServiceListings({ type: "FUNDI", limit: "6", homepage: true, homepageSection: "FUNDI" }),
     getServiceListings({ type: "SERVICE_PROVIDER", limit: "6", homepage: true, homepageSection: "PROVIDER" }),
+    getPlatformStats(),
   ])
 
   const fundiRows = toProfileRows(fundis.services);
@@ -65,9 +66,9 @@ export default async function HomePage() {
         land={land.properties}
         fundis={fundiRows}
         providers={providerRows}
-        fundiCount={fundis.total}
-        providerCount={providers.total}
-        propertyCount={latest.total}
+        fundiCount={stats.fundis || fundis.total}
+        providerCount={stats.providers || providers.total}
+        propertyCount={stats.properties || latest.total}
       />
       <FAQSchema
         faqs={[

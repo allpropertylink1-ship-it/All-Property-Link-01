@@ -1,6 +1,6 @@
 ﻿"use server";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://api.allpropertylink.co.ke";
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://api.allpropertylink.com";
 
 export async function sendContactMessage(formData: FormData) {
   try {

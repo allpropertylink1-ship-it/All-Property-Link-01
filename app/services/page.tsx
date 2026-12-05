@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { getServiceListings, getServiceCategories } from "@/lib/services/service";
 import type { ServiceCategory, ServiceListingCard } from "@/lib/services/service";
 import { Search, Shield, Clock, Briefcase, ArrowRight } from "@/components/ui/icons";
@@ -346,7 +346,7 @@ export default async function ServicesPage({ searchParams }: Props) {
         },
       ]}
       pageTitle="Services & Fundis FAQ"
-      pageUrl="https://www.allpropertylink.co.ke/services"
+      pageUrl="https://www.allpropertylink.com/services"
     />
     </>
   );

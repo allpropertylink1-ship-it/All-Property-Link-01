@@ -1,5 +1,5 @@
-const API_BASE = ""
-const API_BACKEND = (typeof process !== "undefined" && (process.env.NEXT_PUBLIC_API_URL as string | undefined)) || "https://api.allpropertylink.co.ke"
+﻿const API_BASE = ""
+const API_BACKEND = (typeof process !== "undefined" && (process.env.NEXT_PUBLIC_API_URL as string | undefined)) || "https://api.allpropertylink.com"
 
 // Lane D (offline-honest, v1): no queue, no IDB, no background-sync.
 // Helpers below only report browser connectivity; mutations fail fast

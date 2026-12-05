@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { FaqSearch } from "@/components/faq/FaqSearch";
 
 export const revalidate = 60;
@@ -117,7 +117,7 @@ const faqCategories: FAQCategory[] = [
       },
       {
         question: "What are my rights under Kenya's Data Protection Act?",
-        answer: "You have the right to access, correct, delete, and port your data. You can object to processing and withdraw consent. Submit requests via our Privacy Policy page or email privacy@allpropertylink.co.ke.",
+        answer: "You have the right to access, correct, delete, and port your data. You can object to processing and withdraw consent. Submit requests via our Privacy Policy page or email privacy@allpropertylink.com.",
       },
       {
         question: "How does WhatsApp integration work with my privacy?",

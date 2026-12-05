@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { siteUrl } from "@/lib/seo";
 import type { Metadata } from "next";
 
@@ -37,7 +37,7 @@ export default function DocsPage() {
             <code className="text-primary-600 bg-surface-secondary px-2 py-1 rounded">{apiBaseUrl}</code>
           </p>
           <p className="text-text-secondary text-sm">
-            All API requests are proxied through {siteUrl()} and forwarded to the backend at https://api.allpropertylink.co.ke.
+            All API requests are proxied through {siteUrl()} and forwarded to the backend at https://api.allpropertylink.com.
           </p>
         </div>
 

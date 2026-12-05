@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+﻿import type { Metadata } from "next"
 import Link from "next/link"
 import { PropertiesPageClient } from "@/components/property/PropertiesPageClient"
 import { FAQSchema } from "@/components/faq/FAQSchema"
@@ -61,7 +61,7 @@ export default function LandPage() {
           },
         ]}
         pageTitle="Land & Plots FAQ"
-        pageUrl="https://www.allpropertylink.co.ke/land"
+        pageUrl="https://www.allpropertylink.com/land"
       />
     </>
   )
