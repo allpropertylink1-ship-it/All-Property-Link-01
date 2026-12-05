@@ -2,22 +2,13 @@
 
 import Link from "next/link"
 import { useAuth } from "@/lib/auth-context"
-import { CheckCircle, ArrowRight } from "@/components/ui/icons"
 import { OdometerNumber } from "@/components/ui/odometer-number"
 
-const CHECKLIST = [
-  "Free profile — list your first property or service at no cost",
-  "Reach thousands of customers across Kenya",
-  "Featured listings appear at the top of search and on the homepage",
-]
-
-function formatCount(n: number): string {
-  if (n >= 1000) {
-    const k = n / 1000
-    return `${k >= 10 ? Math.round(k) : k.toFixed(1).replace(/\.0$/, "")}k+`
-  }
-  return String(n)
-}
+const STATS = [
+  { value: 0, label: "Trade listings", weight: "md" as const },
+  { value: 0, label: "Service listings", weight: "md" as const },
+  { value: 0, label: "Properties listed", weight: "lg" as const },
+] as const
 
 export function ProviderCTASection({
   fundiCount,
@@ -32,83 +23,76 @@ export function ProviderCTASection({
   const ctaHref = user ? "/dashboard/listings/new" : "/auth/login?return=/dashboard/listings/new"
 
   const stats = [
-    { value: fundiCount, label: "Trade listings" },
-    { value: providerCount, label: "Service listings" },
-    { value: propertyCount, label: "Properties listed" },
-  ].filter((s) => s.value > 0)
-
-  const hasSocialProof = fundiCount > 0 || providerCount > 0
+    { ...STATS[0], value: fundiCount },
+    { ...STATS[1], value: providerCount },
+    { ...STATS[2], value: propertyCount },
+  ]
 
   return (
     <section aria-labelledby="home-provider-cta-heading" className="border-t border-border bg-surface">
-      <div className="container mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
-        <div className="grid items-center gap-8 lg:grid-cols-2">
-          <div>
+      <div className="container mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-center">
+          <div className="max-w-xl">
             <h2
               id="home-provider-cta-heading"
-              className="mt-1 font-heading text-2xl font-semibold tracking-tight text-text-primary sm:text-3xl"
+              className="font-display text-3xl font-semibold tracking-tight text-primary sm:text-4xl"
             >
               Turn your service or skill into income.
             </h2>
-            <p className="mt-2 max-w-xl text-sm text-text-secondary sm:text-base">
-              {hasSocialProof ? (
+            <p className="mt-4 max-w-xl text-muted font-heading text-sm leading-relaxed sm:text-base">
+              {fundiCount > 0 || providerCount > 0 ? (
                 <>
                   Join{" "}
-                  {fundiCount > 0 && (
-                    <strong className="font-semibold text-text-primary">
-                      {formatCount(fundiCount)} trade listing{fundiCount === 1 ? "" : "s"}
-                    </strong>
-                  )}
+                  <span className="font-semibold text-primary">
+                    {fundiCount} trade listing{fundiCount === 1 ? "" : "s"}
+                  </span>{" "}
                   {fundiCount > 0 && providerCount > 0 && " and "}
-                  {providerCount > 0 && (
-                    <strong className="font-semibold text-text-primary">
-                      {formatCount(providerCount)} service listing{providerCount === 1 ? "" : "s"}
-                    </strong>
-                  )}{" "}
+                  <span className="font-semibold text-primary">
+                    {providerCount} service listing{providerCount === 1 ? "" : "s"}
+                  </span>{" "}
                   on All Property Link and get hired fast.
                 </>
               ) : (
-                <>Be among the first to earn on All Property Link. Free to join — pay only when you get hired.</>
+                "Be among the first to earn on All Property Link. Free to join — pay only when you get hired."
               )}
             </p>
-            <ul className="mt-4 flex flex-col gap-2.5">
-              {CHECKLIST.map((point) => (
-                <li key={point} className="flex items-center gap-2 text-sm text-text-primary">
-                  <CheckCircle size={18} className="shrink-0 text-accent-500" aria-hidden="true" />
-                  {point}
-                </li>
-              ))}
-            </ul>
             <Link
               href={ctaHref}
-              className="mt-5 inline-flex min-h-touch items-center gap-2 rounded-md bg-accent-500 px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-accent-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              className="mt-6 inline-flex min-h-touch items-center justify-center rounded-xl bg-accent-500 px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-accent-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-200 focus-visible:ring-offset-2"
             >
               Start earning today
-              <ArrowRight size={18} aria-hidden="true" />
             </Link>
           </div>
-          {stats.length > 0 && (
-            <div
-              className="flex divide-x divide-border overflow-hidden rounded-lg border border-border bg-surface-secondary"
-              role="list"
-              aria-label="Platform totals"
-            >
-              {stats.map((s) => (
-                <div
-                  key={s.label}
-                  role="listitem"
-                  className="flex-1 px-2 py-5 text-center sm:py-6"
-                >
-                  <div className="font-heading text-2xl font-bold text-primary sm:text-3xl">
-                    <OdometerNumber value={s.value} />
-                  </div>
-                  <div className="mt-1.5 text-[0.625rem] font-semibold uppercase leading-tight tracking-[0.1em] text-text-secondary sm:text-[0.6875rem]">
-                    {s.label}
-                  </div>
-                </div>
-              ))}
+          <div className="relative">
+            <div className="relative overflow-hidden rounded-xl bg-primary-900 border border-primary-700 shadow-lg">
+              {/* Single deliberate accent glow — R-13 dose cap: one element only. */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-10 -bottom-10 h-64 w-64 rounded-full bg-accent-500/10 blur-[40px]"
+              />
+              <div className="relative z-10 flex divide-x divide-primary-700 px-4 py-6 sm:px-6 sm:py-8">
+                {stats.map((s) => {
+                  const flex = s.weight === "lg" ? "flex-2" : "flex-1"
+                  const size = s.weight === "lg" ? "text-4xl" : "text-3xl"
+                  return (
+                    <div
+                      key={s.label}
+                      role="listitem"
+                      aria-label={`${s.label}: ${s.value}`}
+                      className={`flex flex-col items-center ${flex} px-3 sm:px-4`}
+                    >
+                      <div className={`font-display font-bold text-primary-100 ${size} leading-none`}>
+                        <OdometerNumber value={s.value} duration={1200} stagger={60} />
+                      </div>
+                      <div className="mt-2 text-[0.625rem] font-semibold uppercase tracking-wider text-primary-200 sm:text-sm">
+                        {s.label}
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
             </div>
-          )}
+          </div>
         </div>
       </div>
     </section>
