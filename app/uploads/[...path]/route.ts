@@ -17,6 +17,15 @@ async function proxy(req: NextRequest, segs: string[]) {
     return new NextResponse("Not found", { status: 404 })
   }
 
+  // KYC documents are private: the backend now requires a session (and an
+  // admin, or the document's owner). Forward the caller's cookies so a signed-
+  // in user can still see their own submitted documents, and never let these
+  // responses be cached.
+  const isPrivate = segs[0] === "kyc"
+  const forwardHeaders: Record<string, string> = {}
+  const cookie = req.headers.get("cookie")
+  if (cookie) forwardHeaders.cookie = cookie
+
   const url = new URL(req.url)
   const target = `${API_BACKEND}/uploads/${segs.join("/")}${url.search}`
 
@@ -27,7 +36,7 @@ async function proxy(req: NextRequest, segs: string[]) {
     const controller = new AbortController()
     const t = setTimeout(() => controller.abort(), 4000)
     try {
-      upstream = await fetch(target, { signal: controller.signal, cache: "no-store" })
+      upstream = await fetch(target, { signal: controller.signal, cache: "no-store", headers: forwardHeaders })
       clearTimeout(t)
       break
     } catch (e) {
@@ -43,8 +52,14 @@ async function proxy(req: NextRequest, segs: string[]) {
   const ct = upstream.headers.get("content-type")
   if (ct) res.headers.set("Content-Type", ct)
   if (upstream.ok) {
-    // Upload filenames are content-addressed (uuid prefix), safe to cache hard.
-    res.headers.set("Cache-Control", "public, max-age=31536000, immutable")
+    if (isPrivate) {
+      // Identity documents must never sit in a shared cache.
+      res.headers.set("Cache-Control", "private, no-store")
+      res.headers.set("Vary", "Cookie")
+    } else {
+      // Upload filenames are content-addressed (uuid prefix), safe to cache hard.
+      res.headers.set("Cache-Control", "public, max-age=31536000, immutable")
+    }
   } else {
     res.headers.set("Cache-Control", "no-store")
   }
