@@ -1,13 +1,14 @@
 ﻿export function optimizeImageUrl(url: string, width: number): string {
   if (!url) return url
-  // Local uploads: keep relative so the browser loads them same-origin
-  // through the serverless /uploads proxy route (the cPanel origin is not
-  // directly reachable from all user networks).
+  // Local uploads: return the thumb URL so cards/galleries get the
+  // pre-generated ~400w compressed thumbnail instead of the full-size file.
   if (url.startsWith("/uploads/")) {
-    return url
+    return toThumbUrl(url, width)
   }
   if (url.includes("/uploads/") && url.includes("api.allpropertylink.co.ke")) {
-    return url
+    // Convert absolute backend URL to relative, then serve its thumb.
+    const idx = url.indexOf("/uploads/")
+    return toThumbUrl(url.slice(idx), width)
   }
   if (url.includes("images.pexels.com/")) {
     try {
@@ -84,6 +85,16 @@ export function getGalleryImages(p: { coverImage?: string | null; images?: unkno
   if (!cover) return Array.from(new Set(raw))
   const deduped = raw.filter((u) => u !== cover)
   return [cover, ...deduped.filter((v, i, a) => a.indexOf(v) === i)]
+}
+
+/**
+ * Passthrough image loader for Next.js Image. Upload images are served
+ * through the /uploads proxy route (not static files), so Next.js's
+ * built-in image optimizer must be bypassed — the backend already
+ * compresses originals and generates thumbnails.
+ */
+export function passthroughImageLoader({ src, width, quality }: { src: string; width?: number; quality?: number }): string {
+  return src
 }
 
 export function toThumbUrl(url: string, fallbackWidth = 400): string {

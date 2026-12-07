@@ -9,7 +9,7 @@ import {
   DialogContent,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { resolveImageUrl } from "@/lib/images";
+import { resolveImageUrl, toThumbUrl } from "@/lib/images";
 
 interface Props {
   images: string[];
@@ -106,6 +106,8 @@ export function PropertyGallery({ images: rawImages, title }: Props) {
                 src={images[current]}
                 alt={`${title} — image ${current + 1} of ${images.length}`}
                 className="absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-300"
+                loading="lazy"
+                decoding="async"
                 onError={(e) => { (e.target as HTMLImageElement).src = PLACEHOLDER_GALLERY }}
               />
             </button>
@@ -181,7 +183,7 @@ export function PropertyGallery({ images: rawImages, title }: Props) {
                 }`}
                 aria-label={`View image ${i + 1}`}
               >
-                <img src={url} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" onError={(e) => { (e.target as HTMLImageElement).style.display = "none" }} />
+                <img src={toThumbUrl(url)} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" onError={(e) => { (e.target as HTMLImageElement).style.display = "none" }} />
               </button>
             ))}
           </div>

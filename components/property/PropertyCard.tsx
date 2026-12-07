@@ -1,8 +1,8 @@
-﻿/* eslint-disable @next/next/no-img-element */
-import Link from "next/link";
+﻿import Link from "next/link";
 import { formatPrice, formatFromPrice, unitBedRange } from "@/lib/utils";
 import { PLACEHOLDER_PROPERTY } from "@/lib/placeholders";
-import { getCoverImage } from "@/lib/images";
+import { getCoverImage, toThumbUrl, passthroughImageLoader } from "@/lib/images";
+import Image from "next/image";
 import { slugifyCity } from "@/lib/seo";
 import { FavoriteButton } from "@/components/shared/FavoriteButton";
 import { Star } from "@/components/ui/icons";
@@ -92,9 +92,9 @@ export function PropertyCard({
   currency = "KES",
 }: PropertyCardProps) {
   const rawImage = getCoverImage({ coverImage, images }) ?? ""
-  const imageUrl = thumbUrl && thumbUrl.trim() ? thumbUrl.trim() : (rawImage || PLACEHOLDER_PROPERTY);
-  const lcpAttrs = priority ? ({ fetchPriority: "high" } as Record<string, string>) : {};
-
+  const imageUrl = thumbUrl && thumbUrl.trim()
+    ? thumbUrl.trim()
+    : (rawImage ? toThumbUrl(rawImage) : PLACEHOLDER_PROPERTY);
   const isCompact = variant === "compact";
 
   const isLand = (propertyType || "").toUpperCase() === "LAND";
@@ -164,7 +164,8 @@ export function PropertyCard({
         className="group flex gap-4 p-3 rounded-xl border border-border bg-surface hover:bg-surface-secondary hover:border-primary-200 hover:shadow-md transition-all duration-200"
       >
         <div className="relative h-24 w-32 flex-shrink-0 rounded-lg overflow-hidden bg-surface-secondary">
-          <img
+          <Image
+            loader={passthroughImageLoader}
             src={imageUrl}
             alt={title}
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -172,7 +173,7 @@ export function PropertyCard({
             height={240}
             loading={priority ? "eager" : "lazy"}
             decoding={priority ? "sync" : "async"}
-            {...lcpAttrs}
+            priority={priority}
             sizes="128px"
             onError={(e) => {
               const img = e.target as HTMLImageElement
@@ -236,7 +237,8 @@ export function PropertyCard({
       <div className="relative w-full overflow-hidden">
         <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-secondary">
           <div className="absolute inset-0 animate-pulse bg-surface-secondary" aria-hidden="true" />
-          <img
+          <Image
+            loader={passthroughImageLoader}
             src={imageUrl}
             alt={title}
             className="relative h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -244,7 +246,7 @@ export function PropertyCard({
             height={600}
             loading={priority ? "eager" : "lazy"}
             decoding={priority ? "sync" : "async"}
-            {...lcpAttrs}
+            priority={priority}
             sizes="(max-width: 640px) 80vw, (max-width: 1024px) 45vw, 280px"
             onLoad={(e) => {
               const p = (e.target as HTMLImageElement).previousElementSibling as HTMLElement | null
