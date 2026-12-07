@@ -88,6 +88,10 @@ export function getGalleryImages(p: { coverImage?: string | null; images?: unkno
 
 export function toThumbUrl(url: string, fallbackWidth = 400): string {
   if (!url) return url
+  // Large renders (detail-page hero, lightbox) should get the full-size
+  // original: upscaling the ~400w thumbnail looks soft. Cards and gallery
+  // strips keep the thumbnail.
+  if (fallbackWidth > 800) return url
   if (url.startsWith("/uploads/properties/") || url.startsWith("/uploads/services/") || url.startsWith("/uploads/blogs/")) {
     // /uploads/properties/uuid-name.jpg -> /uploads/properties/uuid-name-thumb.jpg
     // If already a thumb, return as-is.
