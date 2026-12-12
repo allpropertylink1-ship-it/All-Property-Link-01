@@ -70,6 +70,14 @@ interface DocumentRow {
   createdAt: string
 }
 
+interface InspectionRow {
+  id: string
+  type: string
+  inspectedAt: string | null
+  notes: string | null
+  items: { id: string; name: string; condition: string; repairCost: string | number | null }[]
+}
+
 interface NoticeRow {
   id: string
   requestedMoveOutDate: string
@@ -102,6 +110,7 @@ export default function MyUnitPage() {
   const [announcements, setAnnouncements] = useState<AnnouncementRow[]>([])
   const [documents, setDocuments] = useState<DocumentRow[]>([])
   const [notices, setNotices] = useState<NoticeRow[]>([])
+  const [inspections, setInspections] = useState<InspectionRow[]>([])
   const [videoUrl, setVideoUrl] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const [message, setMessage] = useState<string | null>(null)
@@ -116,7 +125,7 @@ export default function MyUnitPage() {
 
   const load = useCallback(async () => {
     setLoading(true)
-    const [t, l, p, m, a, d, v] = await Promise.all([
+    const [t, l, p, m, a, d, v, i] = await Promise.all([
       api.get<{ tenant: TenantAccount }>("/api/tenants/me"),
       api.get<{ leases: MyLease[] }>("/api/leases"),
       api.get<{ payments: PaymentRow[] }>("/api/payments"),
@@ -124,6 +133,7 @@ export default function MyUnitPage() {
       api.get<{ announcements: AnnouncementRow[] }>("/api/announcements"),
       api.get<{ documents: DocumentRow[] }>("/api/documents"),
       api.get<{ notices: NoticeRow[] }>("/api/vacate-notices"),
+      api.get<{ inspections: InspectionRow[] }>("/api/inspections"),
     ])
     if (t.data?.tenant) setTenant(t.data.tenant)
     else setMessage(t.error ?? "Your landlord has not linked you to a unit yet.")
@@ -134,6 +144,7 @@ export default function MyUnitPage() {
     setAnnouncements(a.data?.announcements || [])
     setDocuments(d.data?.documents || [])
     setNotices(v.data?.notices || [])
+    setInspections(i.data?.inspections || [])
     if (t.data?.tenant?.propertyUnit?.id) {
       const v2 = await api.get<{ videoUrl: string | null }>(`/api/unit-videos/approved/${t.data.tenant.propertyUnit.id}`)
       setVideoUrl(v2.data?.videoUrl ?? null)
@@ -409,6 +420,35 @@ export default function MyUnitPage() {
                     <span className="text-xs text-text-secondary">
                       {d.type.replace(/_/g, " ").toLowerCase()} · {new Date(d.createdAt).toLocaleDateString()}
                     </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
+          <section className="rounded-xl border border-border bg-surface p-5 sm:p-6">
+            <h2 className="font-heading text-base font-semibold text-text-primary">Checklists</h2>
+            {inspections.length === 0 ? (
+              <p className="mt-3 text-sm text-text-secondary">No move-in or move-out checklist yet.</p>
+            ) : (
+              <ul className="mt-3 space-y-3">
+                {inspections.map((n) => (
+                  <li key={n.id} className="rounded-lg border border-border p-3">
+                    <p className="text-sm font-medium text-text-primary">
+                      {n.type === "MOVE_IN" ? "Move-in" : "Move-out"} ·{" "}
+                      {n.inspectedAt ? new Date(n.inspectedAt).toLocaleDateString() : ""}
+                    </p>
+                    {n.notes && <p className="mt-1 text-sm text-text-secondary">{n.notes}</p>}
+                    {n.items.length > 0 && (
+                      <ul className="mt-2 space-y-1 text-xs text-text-secondary">
+                        {n.items.map((item) => (
+                          <li key={item.id}>
+                            {item.name} — {item.condition.toLowerCase()}
+                            {item.repairCost ? ` · KES ${Number(item.repairCost).toLocaleString()}` : ""}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </li>
                 ))}
               </ul>
