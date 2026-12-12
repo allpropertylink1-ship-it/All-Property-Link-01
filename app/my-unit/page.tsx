@@ -58,7 +58,7 @@ export default function MyUnitPage() {
       ])
       if (cancelled) return
       if (t.data?.tenant) setTenant(t.data.tenant)
-      else setMessage(t.error || "No unit is linked to this account yet.")
+      else setMessage("Your landlord has not linked you to a unit yet.")
       const own = (l.data?.leases || []).filter((x) => x.status === "ACTIVE")
       setLease(own[0] || null)
       setLoading(false)
@@ -109,7 +109,7 @@ export default function MyUnitPage() {
           </>
         ) : (
           <p className="mt-3 text-sm text-text-secondary">
-            {message ?? "No unit is linked to this account yet."} Your landlord adds you to a unit.
+            {message ?? "Your landlord has not linked you to a unit yet."}
           </p>
         )}
       </section>
