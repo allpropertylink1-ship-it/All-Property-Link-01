@@ -34,6 +34,7 @@ const primary: NavLink[] = [
 function getSecondaryNav(canProperties: boolean, canServices: boolean): NavLink[] {
   return [
     ...(canProperties ? [{ href: "/dashboard/listings", label: "My Listings", icon: Building2 }] : []),
+    ...(canProperties ? [{ href: "/dashboard/tenants", label: "Tenants & Leases", icon: User }] : []),
     ...(canServices ? [{ href: "/dashboard/services", label: "My Services", icon: Building2 }] : []),
     { href: "/dashboard/analytics", label: "Analytics", icon: Activity },
     { href: "/dashboard/saved-searches", label: "Saved Searches", icon: Search },
