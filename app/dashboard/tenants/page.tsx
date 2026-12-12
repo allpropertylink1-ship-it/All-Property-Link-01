@@ -3,7 +3,7 @@ import { requireAuth } from "@/lib/auth-utils"
 import { canListProperties, personaRedirectTarget } from "@/lib/persona"
 import { redirect } from "next/navigation"
 import { Building2 } from "@/components/ui/icons"
-import { TenantsManager } from "@/components/dashboard/TenantsManager"
+import { RentalsManager } from "@/components/dashboard/rentals/RentalsManager"
 
 export const metadata = { title: "Tenants & Leases" }
 
@@ -29,5 +29,5 @@ export default async function TenantsPage() {
     )
   }
 
-  return <TenantsManager />
+  return <RentalsManager />
 }
