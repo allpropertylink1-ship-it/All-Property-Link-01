@@ -10,22 +10,31 @@ export const metadata: Metadata = {
   alternates: { canonical: "/properties/search" },
 };
 
+type ParamValue = string | string[] | undefined;
+
 interface Props {
-  searchParams: { q?: string; city?: string; propertyType?: string; sort?: string; page?: string; minArea?: string; maxArea?: string };
+  searchParams: { q?: ParamValue; city?: ParamValue; propertyType?: ParamValue; sort?: ParamValue; page?: ParamValue; minArea?: ParamValue; maxArea?: ParamValue };
+}
+
+// Duplicate query keys (e.g. ?minArea=&minArea=) arrive as arrays. Keep one
+// non-empty string so the client never sends an array ("a,b") to the API.
+function one(value: ParamValue): string | undefined {
+  return Array.isArray(value) ? value.find((v) => v !== "") ?? "" : value;
 }
 
 export default function SearchPage({ searchParams }: Props) {
-  const query = searchParams.q || "";
-  const page = searchParams.page ? Number(searchParams.page) : 1;
+  const query = one(searchParams.q) || "";
+  const pageRaw = one(searchParams.page);
+  const page = pageRaw ? Number(pageRaw) : 1;
   return (
     <SearchPageClient
       q={query}
-      city={searchParams.city}
-      propertyType={searchParams.propertyType}
-      sortParam={searchParams.sort}
+      city={one(searchParams.city)}
+      propertyType={one(searchParams.propertyType)}
+      sortParam={one(searchParams.sort)}
       currentPage={page}
-      minArea={searchParams.minArea}
-      maxArea={searchParams.maxArea}
+      minArea={one(searchParams.minArea)}
+      maxArea={one(searchParams.maxArea)}
     />
   );
 }

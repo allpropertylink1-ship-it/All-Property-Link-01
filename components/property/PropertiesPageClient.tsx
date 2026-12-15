@@ -32,8 +32,18 @@ interface Prop {
 
 interface City { city: string; _count: { city: number } }
 
+function normalizeSearchParams(input: Record<string, string | string[] | undefined>): Record<string, string | undefined> {
+  const out: Record<string, string | undefined> = {}
+  for (const [key, value] of Object.entries(input)) {
+    // Duplicate query keys (e.g. ?minArea=&minArea=) arrive as arrays. Keep one
+    // non-empty string so we never send an array ("a,b") to the API.
+    out[key] = Array.isArray(value) ? value.find((v) => v !== "") ?? "" : value
+  }
+  return out
+}
+
 interface Props {
-  searchParams: Record<string, string | undefined>
+  searchParams: Record<string, string | string[] | undefined>
   /** Canonical section path — keeps filters, hotspots + pagination inside the section (e.g. "/airbnbs", "/land"). */
   basePath?: string
   /** Section discriminator: PROPERTIES / AIRBNB / LAND. Defaults by basePath when omitted. */
@@ -81,9 +91,10 @@ export function PropertiesPageClient({ searchParams, basePath = "/properties", s
   const [error, setError] = useState<string | null>(null)
   const [layout, setLayout] = useState<CatalogLayout>("grid")
 
-  const { city, propertyType, purpose, minPrice, maxPrice, minArea, maxArea, bedrooms, page, search } = searchParams
+  const sp = normalizeSearchParams(searchParams)
+  const { city, propertyType, purpose, minPrice, maxPrice, minArea, maxArea, bedrooms, page, search } = sp
   const section = sectionProp ?? (basePath === "/airbnbs" ? "AIRBNB" : basePath === "/land" ? "LAND" : "PROPERTIES")
-  const sort: CatalogSortKey = parseCatalogSort(searchParams.sort)
+  const sort: CatalogSortKey = parseCatalogSort(sp.sort)
 
   useEffect(() => {
     const params = new URLSearchParams()
@@ -129,7 +140,7 @@ export function PropertiesPageClient({ searchParams, basePath = "/properties", s
 
   const pushSort = (next: CatalogSortKey) => {
     const params = new URLSearchParams()
-    for (const [k, v] of Object.entries(searchParams)) {
+    for (const [k, v] of Object.entries(sp)) {
       if (v !== undefined && k !== "page" && k !== "sort") params.set(k, v)
     }
     params.set("sort", next)
@@ -138,7 +149,7 @@ export function PropertiesPageClient({ searchParams, basePath = "/properties", s
   }
 
   const paginationParams = useMemo(() => {
-    const out: Record<string, string | undefined> = { ...searchParams }
+    const out: Record<string, string | undefined> = { ...sp }
     out.sort = sort
     return out
   }, [searchParams, sort])

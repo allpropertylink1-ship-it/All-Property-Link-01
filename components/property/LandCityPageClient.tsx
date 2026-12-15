@@ -41,12 +41,22 @@ interface LandData {
   cities?: { city: string; count: number }[];
 }
 
+function normalizeSearchParams(input: Record<string, string | string[] | undefined>): Record<string, string | undefined> {
+  const out: Record<string, string | undefined> = {};
+  for (const [key, value] of Object.entries(input)) {
+    // Duplicate query keys (e.g. ?minArea=&minArea=) arrive as arrays. Keep one
+    // non-empty string so we never send an array ("a,b") to the API.
+    out[key] = Array.isArray(value) ? value.find((v) => v !== "") ?? "" : value;
+  }
+  return out;
+}
+
 export default function LandCityPageClient({
   city,
   searchParams,
 }: {
   city: string;
-  searchParams: Record<string, string | undefined>;
+  searchParams: Record<string, string | string[] | undefined>;
 }) {
   const [data, setData] = useState<LandData | null>(null);
   const [cities, setCities] = useState<CityInfo[]>([]);
@@ -54,7 +64,8 @@ export default function LandCityPageClient({
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
 
-  const { minPrice, maxPrice, minArea, maxArea, page } = searchParams;
+  const sp = normalizeSearchParams(searchParams);
+  const { minPrice, maxPrice, minArea, maxArea, page, search } = sp;
 
   useEffect(() => {
     setLoading(true);
@@ -67,6 +78,7 @@ export default function LandCityPageClient({
     if (maxPrice) params.set("maxPrice", maxPrice);
     if (minArea) params.set("minArea", minArea);
     if (maxArea) params.set("maxArea", maxArea);
+    if (search) params.set("search", search);
     if (page) params.set("page", page);
     params.set("limit", "20");
 
@@ -92,7 +104,7 @@ export default function LandCityPageClient({
       })
       .catch(() => setNotFound(true))
       .finally(() => setLoading(false));
-  }, [city, minPrice, maxPrice, minArea, maxArea, page]);
+  }, [city, minPrice, maxPrice, minArea, maxArea, page, search]);
 
   if (loading) {
     return (
@@ -132,6 +144,7 @@ export default function LandCityPageClient({
             maxPrice={maxPrice}
             minArea={minArea}
             maxArea={maxArea}
+            searchDefault={search}
           />
         </FilterPanel>
         <div>
@@ -140,7 +153,7 @@ export default function LandCityPageClient({
             currentPage={data.page}
             totalPages={data.totalPages}
             basePath={`/land/${slugifyCity(city)}`}
-            searchParams={searchParams}
+            searchParams={sp}
           />
         </div>
       </div>
