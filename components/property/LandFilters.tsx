@@ -5,6 +5,7 @@ interface LandFiltersProps {
   maxPrice?: string;
   minArea?: string;
   maxArea?: string;
+  searchDefault?: string;
 }
 
 export function LandFilters({
@@ -14,9 +15,25 @@ export function LandFilters({
   maxPrice,
   minArea,
   maxArea,
+  searchDefault,
 }: LandFiltersProps) {
   return (
     <form method="GET" className="space-y-6 rounded-md border border-border bg-surface p-6">
+      <div>
+        <label htmlFor="search" className="mb-1 block text-sm font-medium text-text-primary">
+          Search
+        </label>
+        <input
+          id="search"
+          name="search"
+          type="search"
+          defaultValue={searchDefault || ""}
+          placeholder="Locality, Estate, or Project..."
+          autoComplete="off"
+          className="w-full rounded-lg border border-border px-4 py-3 text-sm text-text-primary focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
+        />
+      </div>
+
       <div>
         <label htmlFor="city" className="mb-1 block text-sm font-medium text-text-primary">
           City
