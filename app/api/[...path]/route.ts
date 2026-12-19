@@ -3,7 +3,7 @@
 const API_BACKEND = process.env.API_BACKEND_URL || "https://api.allpropertylink.co.ke"
 
 // Public read-only prefixes safe for edge caching.
-const PUBLIC_PREFIXES = ["api/properties", "api/services", "api/reviews", "api/health"]
+const PUBLIC_PREFIXES = ["api/properties", "api/services", "api/reviews", "api/property-requests", "api/health"]
 
 function isPublicPath(key: string): boolean {
   return PUBLIC_PREFIXES.some((p) => key === p || key.startsWith(p + "/"))

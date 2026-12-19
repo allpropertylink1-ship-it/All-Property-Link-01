@@ -46,6 +46,7 @@ import {
   IconEyeOff,
   IconFileText,
   IconFilter,
+  IconFlag,
   IconGlobe,
   IconHash,
   IconHeartHandshake,
@@ -137,6 +138,7 @@ export const ExternalLink = base(IconExternalLink, "ExternalLink");
 export const Eye = base(IconEye, "Eye");
 export const EyeOff = base(IconEyeOff, "EyeOff");
 export const FileText = base(IconFileText, "FileText");
+export const Flag = base(IconFlag, "Flag");
 export const Globe = base(IconGlobe, "Globe");
 export const Handshake = base(IconHeartHandshake, "Handshake");
 export const Home = base(IconHome, "Home");

@@ -21,6 +21,7 @@ type NavLink = {
 
 const navLinks: NavLink[] = [
   { href: "/properties", label: "PROPERTIES" },
+  { href: "/requests", label: "REQUESTS" },
   { href: "/airbnbs", label: "AIRBNBS" },
   { href: "/land", label: "PLOTS & LAND" },
   { href: "/services?type=FUNDI", label: "FUNDIS" },

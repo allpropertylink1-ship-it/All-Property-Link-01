@@ -16,6 +16,7 @@ import {
   Menu,
   X,
   Activity,
+  ClipboardList,
 } from "@/components/ui/icons"
 import { cn } from "@/lib/utils"
 import { canListProperties, canListServices } from "@/lib/persona"
@@ -37,6 +38,7 @@ function getSecondaryNav(canProperties: boolean, canServices: boolean): NavLink[
     ...(canProperties ? [{ href: "/dashboard/tenants", label: "Tenants & Leases", icon: User }] : []),
     ...(canServices ? [{ href: "/dashboard/services", label: "My Services", icon: Building2 }] : []),
     { href: "/dashboard/analytics", label: "Analytics", icon: Activity },
+    { href: "/dashboard/requests", label: "My Requests", icon: ClipboardList },
     { href: "/dashboard/saved-searches", label: "Saved Searches", icon: Search },
     { href: "/dashboard/notification-preferences", label: "Notification Preferences", icon: Settings },
     { href: "/dashboard/reviews", label: "Reviews", icon: Star },
@@ -120,7 +122,7 @@ function NavSections({ onNavigate }: { onNavigate?: () => void }) {
   if (user?.primaryUserType === "CUSTOMER") {
     return (
       <>
-        <NavGroup links={[{ href: "/dashboard/reviews", label: "Reviews", icon: Star }, { href: "/dashboard/saved-searches", label: "Saved Searches", icon: Search }, { href: "/dashboard/notification-preferences", label: "Notification Preferences", icon: Settings }, { href: "/dashboard/notifications", label: "Notifications", icon: Bell }]} section="secondary" onNavigate={onNavigate} />
+        <NavGroup links={[{ href: "/dashboard/requests", label: "My Requests", icon: ClipboardList }, { href: "/dashboard/reviews", label: "Reviews", icon: Star }, { href: "/dashboard/saved-searches", label: "Saved Searches", icon: Search }, { href: "/dashboard/notification-preferences", label: "Notification Preferences", icon: Settings }, { href: "/dashboard/notifications", label: "Notifications", icon: Bell }]} section="secondary" onNavigate={onNavigate} />
         <NavGroup links={[{ href: "/dashboard/profile", label: "Personal Profile", icon: User }]} section="tertiary" onNavigate={onNavigate} />
       </>
     )
